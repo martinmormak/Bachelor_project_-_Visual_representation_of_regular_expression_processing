@@ -1,0 +1,136 @@
+package server.webservice;
+
+import gramatics.ModifiedRegexParser;
+import gramatics.NormalRegexParser;
+import graph.Graph;
+import graph.Node;
+import helpClases.NodeWithInt;
+import nodes.RegexNode;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.StringReader;
+
+
+@RestController
+@RequestMapping("/api/input")
+public class RegexInput {
+    private RegexNode regexNode;
+    private String annotationType;
+
+    @PostMapping("/validate/{value}")
+    public ResponseEntity<String> validateInput(@PathVariable String value) {
+        if(value==null){
+            return new ResponseEntity<>("Input is empty", HttpStatus.BAD_REQUEST);
+        }
+        NormalRegexParser normalRegexParser = new NormalRegexParser(new StringReader(value));
+        ModifiedRegexParser modifiedRegexParser = new ModifiedRegexParser(new StringReader(value));
+        try {
+            regexNode = normalRegexParser.input();
+            annotationType = "normal";
+        }catch (Exception e1){
+            try {
+                regexNode = modifiedRegexParser.input();
+                annotationType = "modified";
+            }catch (Exception e2){
+                annotationType = null;
+                return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
+            }catch (Error e2){
+                annotationType = null;
+                return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
+            }
+        }catch (Error e1){
+            try {
+                regexNode = modifiedRegexParser.input();
+                annotationType = "modified";
+            }catch (Exception e2){
+                annotationType = null;
+                return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
+            }catch (Error e2){
+                annotationType = null;
+                return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
+            }
+        }if(regexNode!=null) {
+            int coordinateX = 50;
+            int coordinateY = 50;
+            Graph graph = new Graph();
+            Node start = graph.addNode("start", coordinateX, coordinateY,"empty");
+            NodeWithInt previousNode = regexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
+            Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
+            graph.addEdge(previousNode.getNode(), end);
+
+            /*String graphString = graph.toString();
+            String filePath = "C:/Users/marti/Desktop/elements.js";
+
+            try {
+                BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
+                writer.write(graphString);
+                writer.close();
+                System.out.println("Text has been written to the file.");
+            } catch (IOException e) {
+                System.out.println("An error occurred while writing to the file: " + e.getMessage());
+            }*/
+        }
+        return new ResponseEntity<>("Input is valid", HttpStatus.OK);
+    }
+
+    @GetMapping("/graph")
+    public String getGraph() {
+        if(regexNode!=null){
+            int coordinateX = 50;
+            int coordinateY = 50;
+            Graph graph = new Graph();
+            Node start = graph.addNode("start", coordinateX, coordinateY,"empty");
+            NodeWithInt previousNode = regexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
+            Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
+            graph.addEdge(previousNode.getNode(), end);
+            return graph.toJSON();
+        }
+        return null;
+    }
+
+    @GetMapping("/alternative")
+    public String getAlternativeForm() {
+        RegexNode clonedRegexNode = regexNode.clone();
+        if(clonedRegexNode!=null){
+            boolean wasChanged = true;
+            while (wasChanged) {
+                wasChanged = clonedRegexNode.convert();
+            }
+            if(this.annotationType.equals("normal")){
+                return clonedRegexNode.modifiedToString();
+            } else if (this.annotationType.equals("modified")) {
+                return clonedRegexNode.normalToString();
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @GetMapping("/minimal")
+    public String getMinimalForm() {
+        RegexNode clonedRegexNode = regexNode.clone();
+        if(clonedRegexNode!=null){
+            boolean wasChanged = true;
+            while (wasChanged) {
+                wasChanged = clonedRegexNode.minimize();
+                if (wasChanged) {
+                    clonedRegexNode.convert();
+                } else {
+                    wasChanged = clonedRegexNode.convert();
+                }
+            }
+            if(this.annotationType.equals("normal") && !regexNode.normalToString().equals(clonedRegexNode.normalToString())){
+                return clonedRegexNode.normalToString();
+            } else if (this.annotationType.equals("modified") && !regexNode.modifiedToString().equals(clonedRegexNode.modifiedToString())) {
+                return clonedRegexNode.modifiedToString();
+            }
+            return null;
+        }
+        return null;
+    }
+}
