@@ -121,6 +121,13 @@ public class RegexNode implements Cloneable {
         }
         for(int index=0;index<this.list.size();index++) {
             while (this.list != null && this.list.size() >= 1 && this.list.get(index).list != null && this.list.get(index).list.size() >= 1) {
+                if(this.list.get(index).type == RegexNodeEnum.CLUSTER && this.list.get(index).getList().getFirst().type == RegexNodeEnum.ALTERNATIVE && this.list.size()==1 && this.list.get(index).getList().size()==1){
+                    RegexNode regexNode = new RegexNode(RegexNodeEnum.ALTERNATIVE, this.list.get(index).list);
+                    this.list.set(index, regexNode);
+                    if (wasChanged == false) {
+                        wasChanged = true;
+                    }
+                }
                 if ((this.list.get(index).type == this.list.get(index).list.getFirst().getType())&&this.list.get(index).type!=RegexNodeEnum.CHARACTER) {
                     if (this.list.get(index).list.size() == 1) {
                         /*LinkedList<RegexNode> l = this.list.get(index).list;
@@ -243,7 +250,7 @@ public class RegexNode implements Cloneable {
                 }
             }else if(this.type==RegexNodeEnum.TRANSPARENCY){
                 if(this.list!=null) {
-                    if(this.list.size()>1){
+                    if(this.list.size()>1||(this.list.size()==1&&(this.list.get(0).type==RegexNodeEnum.TRANSPARENCY||this.list.get(0).type==RegexNodeEnum.VOLUME||this.list.get(0).type==RegexNodeEnum.REPEAT))){
                         if (string != null) {
                             string = string + '(';
                         } else {
@@ -257,7 +264,7 @@ public class RegexNode implements Cloneable {
                             string = node.normalToString();
                         }
                     }
-                    if(this.list.size()>1){
+                    if(this.list.size()>1||(this.list.size()==1&&(this.list.get(0).type==RegexNodeEnum.TRANSPARENCY||this.list.get(0).type==RegexNodeEnum.VOLUME||this.list.get(0).type==RegexNodeEnum.REPEAT))){
                         if (string != null) {
                             string = string + ')';
                         } else {
@@ -281,7 +288,7 @@ public class RegexNode implements Cloneable {
                 }*/
             }else if(this.type==RegexNodeEnum.REPEAT){
                 if(this.list!=null) {
-                    if(this.list.size()>1){
+                    if(this.list.size()>1||(this.list.size()==1&&(this.list.get(0).type==RegexNodeEnum.TRANSPARENCY||this.list.get(0).type==RegexNodeEnum.VOLUME||this.list.get(0).type==RegexNodeEnum.REPEAT))){
                         if (string != null) {
                             string = string + '(';
                         } else {
@@ -295,7 +302,7 @@ public class RegexNode implements Cloneable {
                             string = node.normalToString();
                         }
                     }
-                    if(this.list.size()>1){
+                    if(this.list.size()>1||(this.list.size()==1&&(this.list.get(0).type==RegexNodeEnum.TRANSPARENCY||this.list.get(0).type==RegexNodeEnum.VOLUME||this.list.get(0).type==RegexNodeEnum.REPEAT))){
                         if (string != null) {
                             string = string + ')';
                         } else {
@@ -319,7 +326,7 @@ public class RegexNode implements Cloneable {
                 }*/
             }else if(this.type==RegexNodeEnum.VOLUME){
                 if(this.list!=null) {
-                    if(this.list.size()>1){
+                    if(this.list.size()>1||(this.list.size()==1&&(this.list.get(0).type==RegexNodeEnum.TRANSPARENCY||this.list.get(0).type==RegexNodeEnum.VOLUME||this.list.get(0).type==RegexNodeEnum.REPEAT))){
                         if (string != null) {
                             string = string + '(';
                         } else {
@@ -333,7 +340,7 @@ public class RegexNode implements Cloneable {
                             string = node.normalToString();
                         }
                     }
-                    if(this.list.size()>1){
+                    if(this.list.size()>1||(this.list.size()==1&&(this.list.get(0).type==RegexNodeEnum.TRANSPARENCY||this.list.get(0).type==RegexNodeEnum.VOLUME||this.list.get(0).type==RegexNodeEnum.REPEAT))){
                         if (string != null) {
                             string = string + ')';
                         } else {
@@ -853,7 +860,6 @@ public class RegexNode implements Cloneable {
             }
 
             coordinateX=coordinateX-25;
-            //Node repeatEndNode=graph.addNode("repeatEnd",coordinateX,coordinateY,"empty");
             repeatEndNode.setCoordinates(coordinateX,coordinateY);
             coordinateX=coordinateX+50;
             if(revert){
@@ -900,7 +906,6 @@ public class RegexNode implements Cloneable {
             coordinateX=previousNode.getCoordinateX();
 
             coordinateX=coordinateX-25;
-            //Node volumeEndNode=graph.addNode("volumeEnd",coordinateX,coordinateY,"empty");
             volumeEndNode.setCoordinates(coordinateX,coordinateY);
             coordinateX=coordinateX+50;
 
@@ -980,14 +985,13 @@ public class RegexNode implements Cloneable {
             if (this.list != null) {
                 LinkedList<RegexNode> clonedList = new LinkedList<>();
                 for (RegexNode node : this.list) {
-                    clonedList.add(node.clone()); // Recursively clone each node in the list
+                    clonedList.add(node.clone());
                 }
                 clonedNode.list = clonedList;
             }
 
             return clonedNode;
         } catch (CloneNotSupportedException e) {
-            // Handle the exception or rethrow as needed
             return null;
         }
     }

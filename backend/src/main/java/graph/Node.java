@@ -14,9 +14,22 @@ public class Node {
         this.coordinateY = coordinateY;
         this.flag = flag;
     }
+
+    public Node(String id, Character value, int coordinateX, int coordinateY, String flag) {
+        this.id = id;
+        this.value = value;
+        this.coordinateX = coordinateX;
+        this.coordinateY = coordinateY;
+        this.flag = flag;
+    }
     public String getId() {
         return id;
     }
+
+    public String getValue() {
+        return value.toString();
+    }
+
     public String getFlag() {
         return flag;
     }

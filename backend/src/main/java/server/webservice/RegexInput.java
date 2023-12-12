@@ -10,9 +10,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.io.StringReader;
 
 
@@ -88,6 +85,7 @@ public class RegexInput {
             NodeWithInt previousNode = regexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
+            //System.out.println(graph.toJSON());
             return graph.toJSON();
         }
         return null;

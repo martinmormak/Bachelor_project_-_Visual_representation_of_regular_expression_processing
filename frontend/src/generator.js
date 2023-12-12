@@ -1,21 +1,33 @@
 const GeneratePartOfRegex = (type, generated, randomRegexLength) => {
-  const normalSpecialChars = ['*', '+', '?', '|', '(', ')'];
-  const modifiedSpecialChars = ['|', '(', ')', '[', ']', '{', '}'];
-  const charTypes = ['0123456789', 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const normalSpecialChars = ["*", "+", "?", "|", "(", ")"];
+  const modifiedSpecialChars = ["|", "(", ")", "[", "]", "{", "}"];
+  const charTypes = [
+    "0123456789",
+    "abcdefghijklmnopqrstuvwxyz",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  ];
 
-  let regexPattern = '';
+  let regexPattern = "";
   let wasbeforeCharacterOrCluster = false;
   if (type === 0) {
     while (generated < randomRegexLength) {
       const choice = getRandomInt(10) + 0;
-      if (choice === 0 && wasbeforeCharacterOrCluster === true && generated < randomRegexLength - 1) {
+      if (
+        choice === 0 &&
+        wasbeforeCharacterOrCluster === true &&
+        generated < randomRegexLength - 1
+      ) {
         const special = normalSpecialChars[getRandomInt(6) + 0];
-        if (special === '(' || special === ')') {
-          regexPattern += '(';
-          const result = GeneratePartOfRegex(type, generated, randomRegexLength);
+        if (special === "(" || special === ")") {
+          regexPattern += "(";
+          const result = GeneratePartOfRegex(
+            type,
+            generated,
+            randomRegexLength
+          );
           regexPattern += result.regexPattern;
           generated = result.generated;
-          regexPattern += ')';
+          regexPattern += ")";
           wasbeforeCharacterOrCluster = true;
         } else {
           regexPattern += special;
@@ -32,28 +44,44 @@ const GeneratePartOfRegex = (type, generated, randomRegexLength) => {
   } else {
     while (generated < randomRegexLength) {
       const choice = getRandomInt(10) + 0;
-      if (choice === 0 && wasbeforeCharacterOrCluster === true && generated < randomRegexLength - 1) {
+      if (
+        choice === 0 &&
+        wasbeforeCharacterOrCluster === true &&
+        generated < randomRegexLength - 1
+      ) {
         const special = modifiedSpecialChars[getRandomInt(7) + 0];
-        if (special === '(' || special === ')') {
-          regexPattern += '(';
-          const result = GeneratePartOfRegex(type, generated, randomRegexLength);
+        if (special === "(" || special === ")") {
+          regexPattern += "(";
+          const result = GeneratePartOfRegex(
+            type,
+            generated,
+            randomRegexLength
+          );
           regexPattern += result.regexPattern;
           generated = result.generated;
-          regexPattern += ')';
+          regexPattern += ")";
           wasbeforeCharacterOrCluster = true;
-        } else if (special === '{' || special === '}') {
-          regexPattern += '{';
-          const result = GeneratePartOfRegex(type, generated, randomRegexLength);
+        } else if (special === "{" || special === "}") {
+          regexPattern += "{";
+          const result = GeneratePartOfRegex(
+            type,
+            generated,
+            randomRegexLength
+          );
           regexPattern += result.regexPattern;
           generated = result.generated;
-          regexPattern += '}';
+          regexPattern += "}";
           wasbeforeCharacterOrCluster = true;
-        } else if (special === '[' || special === ']') {
-          regexPattern += '[';
-          const result = GeneratePartOfRegex(type, generated, randomRegexLength);
+        } else if (special === "[" || special === "]") {
+          regexPattern += "[";
+          const result = GeneratePartOfRegex(
+            type,
+            generated,
+            randomRegexLength
+          );
           regexPattern += result.regexPattern;
           generated = result.generated;
-          regexPattern += ']';
+          regexPattern += "]";
           wasbeforeCharacterOrCluster = true;
         }
       } else {
@@ -70,18 +98,18 @@ const GeneratePartOfRegex = (type, generated, randomRegexLength) => {
 
 const getRandomInt = (max) => {
   return Math.floor(Math.random() * Math.floor(max));
-}
+};
 
 const RandomRegexGenerator = () => {
   const randomRegexLength = getRandomInt(25) + 1;
   const type = getRandomInt(2) + 0;
-  console.log('Generated length:', randomRegexLength);
-  console.log('Generated type:', type);
+  console.log("Generated length:", randomRegexLength);
+  console.log("Generated type:", type);
 
   const result = GeneratePartOfRegex(type, 0, randomRegexLength);
   const regexPattern = result.regexPattern;
-  
+
   return regexPattern;
-}
-  
+};
+
 export default RandomRegexGenerator;

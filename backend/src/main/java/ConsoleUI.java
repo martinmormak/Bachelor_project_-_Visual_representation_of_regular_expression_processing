@@ -5,9 +5,6 @@ import graph.Node;
 import helpClases.NodeWithInt;
 import nodes.RegexNode;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.io.StringReader;
 
 public class ConsoleUI {
@@ -63,9 +60,10 @@ public class ConsoleUI {
             graph.addEdge(previousNode.getNode(), end);
             String graphString = graph.toString();
             //System.out.println(graphString);
+            //System.out.println(graph.reverseConverting());
 
 
-            String filePath = "C:/Users/marti/Desktop/my-app/src/elements.js";
+            /*String filePath = "C:/Users/marti/Desktop/my-app/src/elements.js";
 
             try {
                 BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
@@ -74,7 +72,7 @@ public class ConsoleUI {
                 System.out.println("Text has been written to the file.");
             } catch (IOException e) {
                 System.out.println("An error occurred while writing to the file: " + e.getMessage());
-            }
+            }*/
             /*Graph graph=new Graph();
             Node sourceNode = graph.addNode("a");
             Node targetNode = graph.addNode("a");

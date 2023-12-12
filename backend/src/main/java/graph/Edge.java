@@ -28,6 +28,14 @@ public class Edge {
         return id;
     }
 
+    public Node getSource() {
+        return source;
+    }
+
+    public Node getTarget() {
+        return target;
+    }
+
     @Override
     public String toString() {
         return "\n\t{\n\t\t\"data\": { \"id\": \""+this.id+"\", \"value\": \""+this.value+"\", \"flag\": \""+this.flag+"\", \"source\": \""+this.source.getId()+"\", \"target\": \""+this.target.getId()+"\" },\n\t},";
