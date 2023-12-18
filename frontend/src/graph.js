@@ -85,7 +85,6 @@ const GraphComponent = ({ elements }) => {
           {
             selector: "edge[flag='bothEmptyWithoutArrow']",
             style: {
-              "target-arrow-shape": "none",
               "target-distance-from-node": 0,
               "source-distance-from-node": 0,
             },

@@ -25,14 +25,14 @@ const Drawing = () => {
     console.log(cy.json().elements)
     try {
       const response = await fetch(
-          `http://localhost:8080/api/graph/validate/`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(cy.json().elements),
-          }
+        `http://localhost:8080/api/graph/validate/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(cy.json().elements),
+        }
       );
 
       if (response.ok) {
@@ -307,7 +307,7 @@ const Drawing = () => {
 
         while (label !== null && label.length !== 1 && label.length !== 0) {
           label = prompt(
-              "Please enter either 0 or 1 characters.\nEnter label for the new node:"
+            "Please enter either 0 or 1 characters.\nEnter label for the new node:"
           );
 
           if (label === null) {
@@ -378,15 +378,15 @@ const Drawing = () => {
     var eh = newCy.edgehandles();
 
     document
-        .querySelector("#draw-on")
-        .addEventListener("click", function (evt) {
-          eh.enableDrawMode();
-        });
+      .querySelector("#draw-on")
+      .addEventListener("click", function (evt) {
+        eh.enableDrawMode();
+      });
     document
-        .querySelector("#draw-off")
-        .addEventListener("click", function (evt) {
-          eh.disableDrawMode();
-        });
+      .querySelector("#draw-off")
+      .addEventListener("click", function (evt) {
+        eh.disableDrawMode();
+      });
 
     setCy(newCy)
     return () => {
@@ -399,17 +399,17 @@ const Drawing = () => {
   }, [nodes]);
 
   return (
+    <div>
       <div>
-        <div>
-          <button id="draw-on">Draw mode on</button>
-          <button id="draw-off">Draw mode off</button>
-          <button  onClick={generateRegex}>Convert graph to regex</button>
-          <button  onClick={createAlternative}>Crate alternative</button>
-          <button  onClick={createVolume}>Crate volume</button>
-          <button  onClick={createTransparency}>Crate transparency</button>
-        </div>
-        <div ref={cyRef} style={{ height: "90vh", width: "90vw", backgroundColor: "#f0f0f0" }}></div>
+        <button id="draw-on">Draw mode on</button>
+        <button id="draw-off">Draw mode off</button>
+        <button  onClick={generateRegex}>Convert graph to regex</button>
+        <button  onClick={createAlternative}>Crate alternative</button>
+        <button  onClick={createVolume}>Crate volume</button>
+        <button  onClick={createTransparency}>Crate transparency</button>
       </div>
+      <div ref={cyRef} style={{ height: "90vh", width: "90vw", backgroundColor: "#f0f0f0" }}></div>
+    </div>
   );
 };
 
