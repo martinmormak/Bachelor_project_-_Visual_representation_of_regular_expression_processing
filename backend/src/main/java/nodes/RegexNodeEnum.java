@@ -7,5 +7,6 @@ public enum RegexNodeEnum {
     ALTERNATIVE,
     TRANSPARENCY,
     REPEAT,
-    VOLUME
+    VOLUME,
+    TOKEN
 }

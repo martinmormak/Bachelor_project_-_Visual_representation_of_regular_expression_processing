@@ -93,7 +93,7 @@ if(node1.getType()!=RegexNodeEnum.EMPTY){node=new RegexNode(RegexNodeEnum.EMPTY,
       case ALTERNATIVE:{
         jj_consume_token(ALTERNATIVE);
         node2 = regex();
-node = new RegexNode(RegexNodeEnum.ALTERNATIVE); node.addToList(node1); node.addToList(node2); node1=node;
+node = new RegexNode(RegexNodeEnum.ALTERNATIVE); if(node1.getType()==RegexNodeEnum.EMPTY&&node1.getList().size()==1){node1=node1.getList().getFirst();}node.addToList(node1); if(node2.getType()==RegexNodeEnum.EMPTY&&node2.getList().size()==1){node2=node2.getList().getFirst();}node.addToList(node2); node1=node;
         break;
         }
       default:

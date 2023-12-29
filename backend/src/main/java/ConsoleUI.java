@@ -4,6 +4,7 @@ import graph.Graph;
 import graph.Node;
 import helpClases.NodeWithInt;
 import nodes.RegexNode;
+import transitionFinction.TransitionTable;
 
 import java.io.StringReader;
 
@@ -59,6 +60,7 @@ public class ConsoleUI {
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
             String graphString = graph.toString();
+            TransitionTable transitionTable= new TransitionTable(node);
             //System.out.println(graphString);
             //System.out.println(graph.reverseConverting());
 
