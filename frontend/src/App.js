@@ -99,6 +99,7 @@ export default function App() {
       if (response.ok) {
         const data = await response.text();
         setElements(JSON.parse(data));
+        console.log(data);
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -136,7 +137,8 @@ export default function App() {
                    sendToJavaBackend={sendToJavaBackend}
                    getAlternativeForm={getAlternativeForm}
                    getMinimalForm={getMinimalForm}
-                   getFromJavaBackend={getFromJavaBackend}/>
+                   getFromJavaBackend={getFromJavaBackend}
+                   setGeneratedRegex={setGeneratedRegex}/>
         </div>
       )}
     </div>

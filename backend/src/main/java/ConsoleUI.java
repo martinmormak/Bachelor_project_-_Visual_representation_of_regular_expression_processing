@@ -61,6 +61,9 @@ public class ConsoleUI {
             graph.addEdge(previousNode.getNode(), end);
             String graphString = graph.toString();
             TransitionTable transitionTable= new TransitionTable(node);
+            System.out.println(transitionTable);
+            System.out.println(transitionTable.functionsToJSON());
+            //System.out.println(transitionTable.tableToJSON());
             //System.out.println(graphString);
             //System.out.println(graph.reverseConverting());
 

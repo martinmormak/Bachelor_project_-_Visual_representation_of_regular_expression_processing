@@ -8,8 +8,8 @@ import java.util.List;
 public class TransitionTable {
     List<Character> listOfCharacters;
     List<RegexNode> listOfStates;
-
     ArrayList<ArrayList<Integer>> table;
+
     public TransitionTable(RegexNode regexNode){
         regexNode.setRoot();
         listOfCharacters = new ArrayList<>();
@@ -54,7 +54,7 @@ public class TransitionTable {
                     for (RegexNode state : listOfStates) {
                         if (state.isSame(state, newNode)) {
                             function = listOfStates.indexOf(state);
-                            String newState = 'q' + String.valueOf(listOfStates.indexOf(state));
+                            //String newState = 'q' + String.valueOf(listOfStates.indexOf(state));
                             wasFounded = true;
                             break;
                         }
@@ -68,13 +68,69 @@ public class TransitionTable {
                 characterIndex++;
             }
         }
-        for(int index = 0; index < listOfStates.size(); index++) {
+        /*for(int index = 0; index < listOfStates.size(); index++) {
             RegexNode q = listOfStates.get(index);
             System.out.println('q'+String.valueOf(index)+':'+q);
             //System.out.println('q'+String.valueOf(index)+':'+q.modifiedToString());
         }
         //System.out.println(table);
-        System.out.println(this);
+        System.out.println(this);*/
+    }
+
+    public String functionsToJSON() {
+        for(int index = 0; index < listOfStates.size(); index++) {
+            RegexNode q = listOfStates.get(index);
+            System.out.println('q'+String.valueOf(index)+':'+q);
+            //System.out.println('q'+String.valueOf(index)+':'+q.modifiedToString());
+        }
+        String string="{\n"+listOfStates.get(0).normalToString()+" = q0,\n";
+        for(int index=0; index<listOfStates.size();index++){
+            int idx=0;
+            for (int stateIndex: table.get(index)){
+                if(stateIndex!=-1){
+                    string=string+"δ(q"+index+','+listOfCharacters.get(idx)+") = "+listOfStates.get(stateIndex).functionToString()+" = q"+stateIndex;
+                }else {
+                    string=string+"δ(q"+index+','+listOfCharacters.get(idx)+") = ⊥";
+                }
+                if(idx!=listOfCharacters.size()-1||index!=listOfStates.size()-1) {
+                    string = string + ",\n";
+                }else {
+                    string = string + "\n";
+                }
+                idx++;
+            }
+        }
+        string=string+"}";
+        return string;
+    }
+
+    public String tableToJSON() {
+        String string="{\n\"transitions\": [";
+        for(int index=0; index<listOfStates.size();index++){
+            string=string+"{\n\"state\": \"q"+index+"\"\n\"transitions\": {";
+            int idx=0;
+            for (int stateIndex: table.get(index)){
+                string=string+"\n\""+listOfCharacters.get(idx)+"\": {\n\"id\": \"q"+index+listOfCharacters.get(idx)+"-cell\",\n\"nexState\": ";
+                if(stateIndex!=-1){
+                    string=string+"\"q"+stateIndex+"\"";
+                }else {
+                    string=string+"\"⊥\"";
+                }
+                if(idx!=listOfCharacters.size()-1) {
+                    string = string + "\n},";
+                }else {
+                    string = string + "\n}";
+                }
+                idx++;
+            }
+            if(index!=listOfStates.size()-1) {
+                string=string+"\n}\n},";
+            }else {
+                string=string+"\n}\n}";
+            }
+        }
+        string=string + "\n]\n}";
+        return string;
     }
 
     @Override

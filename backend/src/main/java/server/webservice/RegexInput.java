@@ -9,6 +9,7 @@ import nodes.RegexNode;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import transitionFinction.TransitionTable;
 
 import java.io.StringReader;
 
@@ -128,6 +129,24 @@ public class RegexInput {
                 return clonedRegexNode.modifiedToString();
             }
             return null;
+        }
+        return null;
+    }
+
+    @GetMapping("/functions")
+    public String getFunctions(){
+        if(regexNode!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNode);
+            transitionTable.functionsToJSON();
+        }
+        return null;
+    }
+
+    @GetMapping("/table")
+    public String getTable(){
+        if(regexNode!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNode);
+            return transitionTable.tableToJSON();
         }
         return null;
     }

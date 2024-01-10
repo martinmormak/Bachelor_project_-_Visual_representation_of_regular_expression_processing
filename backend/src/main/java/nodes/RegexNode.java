@@ -243,6 +243,278 @@ public class RegexNode implements Cloneable {
         return wasChanged;
     }
 
+    public String functionToString() {
+        if (this.list == null && this.type != RegexNodeEnum.CHARACTER) {
+            return null;
+        }
+        String string = null;
+        if (this.type == RegexNodeEnum.CHARACTER) {
+            if (string != null) {
+                string = string + this.value;
+            } else {
+                string = this.value;
+            }
+        }else if (this.type == RegexNodeEnum.TOKEN) {
+            if(!this.value.equals(".")) {
+                if (string != null) {
+                    string = string + "." + this.value;
+                } else {
+                    string = "." +this.value;
+                }
+            }else {
+                if (string != null) {
+                    string = string + ".";
+                } else {
+                    string = ".";
+                }
+            }
+        }
+        if (this.list != null && this.list.size() >= 1) {
+            if (this.type == RegexNodeEnum.CLUSTER) {
+                if (string != null) {
+                    string = string + '(';
+                } else {
+                    string = "(";
+                }
+                /*if(string!=null) {
+                    string = string + this.list.getFirst().functionToString();
+                }else {
+                    string = this.list.getFirst().functionToString();
+                }*/
+                for (RegexNode node : this.list) {
+                    if (string != null) {
+                        string = string + node.functionToString();
+                    } else {
+                        string = node.functionToString();
+                    }
+                }
+                if (string != null) {
+                    string = string + ')';
+                } else {
+                    string = ")";
+                }
+                /*for (RegexNode node : this.list) {
+                    if(node!=this.list.getFirst()) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }*/
+            } else if (this.type == RegexNodeEnum.ALTERNATIVE) {
+                if (string != null) {
+                    string = string + this.list.getFirst().functionToString();
+                } else {
+                    string = this.list.getFirst().functionToString();
+                }
+                if (string != null) {
+                    string = string + '|';
+                } else {
+                    string = "|";
+                }
+                if (string != null) {
+                    string = string + this.list.getLast().functionToString();
+                } else {
+                    string = this.list.getLast().functionToString();
+                }
+            } else if (this.type == RegexNodeEnum.TRANSPARENCY) {
+                if (string != null) {
+                    string = string + '{';
+                } else {
+                    string = "{";
+                }
+                /*if(this.list.getFirst().type!=RegexNodeEnum.CLUSTER) {
+                    if (string != null) {
+                        string = string + this.list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().functionToString();
+                    }
+                }else {
+                    if (string != null) {
+                        string = string + this.list.getFirst().list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().list.getFirst().functionToString();
+                    }
+                }*/
+                if (this.list.getFirst().type == RegexNodeEnum.CLUSTER) {
+                    for (RegexNode node : this.list) {
+                        String modifiedResult = node.functionToString();
+                        if (string != null) {
+                            string = string + modifiedResult.substring(1, modifiedResult.length() - 1);
+                        } else {
+                            string = modifiedResult.substring(1, modifiedResult.length() - 1);
+                        }
+                    }
+                } else {
+                    for (RegexNode node : this.list) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }
+                if (string != null) {
+                    string = string + '}';
+                } else {
+                    string = "}";
+                }
+                /*for (RegexNode node : this.list) {
+                    if(node!=this.list.getFirst()) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }*/
+            } else if (this.type == RegexNodeEnum.REPEAT) {
+                /*if(this.list.getFirst().type!=RegexNodeEnum.CLUSTER) {
+                    if (string != null) {
+                        string = string + this.list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().functionToString();
+                    }
+                }else {
+                    if (string != null) {
+                        string = string + this.list.getFirst().list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().list.getFirst().functionToString();
+                    }
+                }*/
+                if (this.list.getFirst().type == RegexNodeEnum.CLUSTER) {
+                    for (RegexNode node : this.list) {
+                        String modifiedResult = node.functionToString();
+                        if (string != null) {
+                            string = string + modifiedResult.substring(1, modifiedResult.length() - 1);
+                        } else {
+                            string = modifiedResult.substring(1, modifiedResult.length() - 1);
+                        }
+                    }
+                } else {
+                    for (RegexNode node : this.list) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }
+                if (string != null) {
+                    string = string + '{';
+                } else {
+                    string = "{";
+                }
+                /*if(this.list.getFirst().type!=RegexNodeEnum.CLUSTER) {
+                    if (string != null) {
+                        string = string + this.list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().functionToString();
+                    }
+                }else {
+                    if (string != null) {
+                        string = string + this.list.getFirst().list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().list.getFirst().functionToString();
+                    }
+                }*/
+                if (this.list.getFirst().type == RegexNodeEnum.CLUSTER) {
+                    for (RegexNode node : this.list) {
+                        String modifiedResult = node.functionToString();
+                        if (string != null) {
+                            string = string + modifiedResult.substring(1, modifiedResult.length() - 1);
+                        } else {
+                            string = modifiedResult.substring(1, modifiedResult.length() - 1);
+                        }
+                    }
+                } else {
+                    for (RegexNode node : this.list) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }
+                if (string != null) {
+                    string = string + '}';
+                } else {
+                    string = "}";
+                }
+                /*for (RegexNode node : this.list) {
+                    if(node!=this.list.getFirst()) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }*/
+            } else if (this.type == RegexNodeEnum.VOLUME) {
+                if (string != null) {
+                    string = string + '[';
+                } else {
+                    string = "[";
+                }
+                /*if(this.list.getFirst().type!=RegexNodeEnum.CLUSTER) {
+                    if (string != null) {
+                        string = string + this.list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().functionToString();
+                    }
+                }else {
+                    if (string != null) {
+                        string = string + this.list.getFirst().list.getFirst().functionToString();
+                    } else {
+                        string = this.list.getFirst().list.getFirst().functionToString();
+                    }
+                }*/
+                if (this.list.getFirst().type == RegexNodeEnum.CLUSTER) {
+                    for (RegexNode node : this.list) {
+                        String modifiedResult = node.functionToString();
+                        if (string != null) {
+                            string = string + modifiedResult.substring(1, modifiedResult.length() - 1);
+                        } else {
+                            string = modifiedResult.substring(1, modifiedResult.length() - 1);
+                        }
+                    }
+                } else {
+                    for (RegexNode node : this.list) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }
+                if (string != null) {
+                    string = string + ']';
+                } else {
+                    string = "]";
+                }
+                /*for (RegexNode node : this.list) {
+                    if(node!=this.list.getFirst()) {
+                        if (string != null) {
+                            string = string + node.functionToString();
+                        } else {
+                            string = node.functionToString();
+                        }
+                    }
+                }*/
+            } else {
+                for (RegexNode node : this.list) {
+                    if (string != null) {
+                        string = string + node.functionToString();
+                    } else {
+                        string = node.functionToString();
+                    }
+                }
+            }
+        }
+        return string;
+    }
+
     public String normalToString() {
         if (this.list == null && this.type != RegexNodeEnum.CHARACTER) {
             return null;

@@ -4,7 +4,7 @@ import edgehandles from "cytoscape-edgehandles";
 
 cytoscape.use(edgehandles);
 
-const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAlternativeForm,getMinimalForm,getFromJavaBackend}) => {
+const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAlternativeForm,getMinimalForm,getFromJavaBackend,setGeneratedRegex}) => {
   const cyRef = useRef();
   const [cy,setCy] = useState(null);
   const [nodeID] = useState(1);
@@ -40,6 +40,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
         console.log("Response from Java backend:", data);
         setDrawingMode(false)
         //setValidationResult(true);
+        setGeneratedRegex(data)
         sendToJavaBackend(data)
         getAlternativeForm();
         getMinimalForm();
@@ -157,7 +158,8 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     if (parts.length === 3) {
       const alternativePrefix = parts[0];
       const number = parts[2];
-      const correspondingNode = alternativePrefix + (parts[2] === "Start" ? "End" : "Start") + number;
+      const correspondingNode = alternativePrefix + (parts[1] === "Start" ? "End" : "Start") + number;
+      console.log(correspondingNode)
       return correspondingNode;
     }
     return null;
