@@ -4,7 +4,7 @@ import edgehandles from "cytoscape-edgehandles";
 
 cytoscape.use(edgehandles);
 
-const Drawing = () => {
+const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAlternativeForm,getMinimalForm,getFromJavaBackend}) => {
   const cyRef = useRef();
   const [cy,setCy] = useState(null);
   const [nodeID] = useState(1);
@@ -38,10 +38,12 @@ const Drawing = () => {
       if (response.ok) {
         const data = await response.text();
         console.log("Response from Java backend:", data);
-        /*setValidationResult(true);
+        setDrawingMode(false)
+        //setValidationResult(true);
+        sendToJavaBackend(data)
         getAlternativeForm();
         getMinimalForm();
-        getFromJavaBackend();*/
+        getFromJavaBackend();
       } else {
         throw new Error("Network response was not ok.");
       }

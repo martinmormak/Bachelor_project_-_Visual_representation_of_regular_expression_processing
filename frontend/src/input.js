@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import generateRandomRegex from "./generator";
 
-const Input = ({ getFromJavaBackend }) => {
-  const [generatedRegex, setGeneratedRegex] = useState("");
-  const [alternativeRegexForm, setAlternatoveRegexForm] = useState("");
+const Input = ({ generatedRegex,setGeneratedRegex,alternativeRegexForm,setAlternativeRegexForm,minimalRegexForm,setMinimalRegexForm,validationResult,setValidationResult,sendToJavaBackend }) => {
+  /*const [generatedRegex, setGeneratedRegex] = useState("");
+  const [alternativeRegexForm, setAlternativeRegexForm] = useState("");
   const [minimalRegexForm, setMinimalRegexForm] = useState(null);
-  const [validationResult, setValidationResult] = useState(null);
+  const [validationResult, setValidationResult] = useState(null);*/
 
   const generateRegex = () => {
     const newGeneratedRegex = generateRandomRegex();
@@ -17,7 +17,8 @@ const Input = ({ getFromJavaBackend }) => {
     setGeneratedRegex(event.target.value);
     if (event.target.value === null || event.target.value === "") {
       setValidationResult(null);
-      setAlternatoveRegexForm(null);
+      setAlternativeRegexForm(null);
+      setMinimalRegexForm(null);
     } else {
       sendToJavaBackend(event.target.value);
     }
@@ -28,7 +29,7 @@ const Input = ({ getFromJavaBackend }) => {
     setValidationResult(null);
   };
 
-  const sendToJavaBackend = async (value) => {
+  /*const sendToJavaBackend = async (value) => {
     try {
       const response = await fetch(
         `http://localhost:8080/api/input/validate/${encodeURIComponent(value)}`,
@@ -72,7 +73,7 @@ const Input = ({ getFromJavaBackend }) => {
       if (response.ok) {
         const alternativeRegexForm = await response.text();
         console.log("Alternative form", alternativeRegexForm);
-        setAlternatoveRegexForm(alternativeRegexForm);
+        setAlternativeRegexForm(alternativeRegexForm);
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -100,7 +101,7 @@ const Input = ({ getFromJavaBackend }) => {
     } catch (error) {
       console.error("There was a problem with the fetch operation:", error);
     }
-  };
+  };*/
 
   const inputStyle = {
     borderColor:

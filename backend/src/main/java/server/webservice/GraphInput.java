@@ -18,6 +18,7 @@ public class GraphInput {
     @PostMapping("/validate/")
     public ResponseEntity<String> validateInput(@RequestBody String jsonString) {
         //System.out.println(jsonString);
+        RegexNode regex=null;
         try {
             ObjectMapper objectMapper = new ObjectMapper();
             JsonNode jsonNode = objectMapper.readTree(jsonString);
@@ -33,7 +34,7 @@ public class GraphInput {
             List<Node> nodes = graph.getNodes();
             List<Edge> edges = graph.getEdges();
 
-            RegexNode regex=graph.reverseConverting();
+            regex=graph.reverseConverting();
 
             boolean wasChanged = true;
             while (wasChanged) {
@@ -66,7 +67,7 @@ public class GraphInput {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return new ResponseEntity<>("Input is valid", HttpStatus.OK);
+        return new ResponseEntity<>(regex.normalToString(), HttpStatus.OK);
     }
 
     private static void processNodes(JsonNode jsonNode, Graph graph) {
