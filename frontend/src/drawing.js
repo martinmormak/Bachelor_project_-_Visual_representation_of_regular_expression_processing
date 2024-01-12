@@ -4,7 +4,7 @@ import edgehandles from "cytoscape-edgehandles";
 
 cytoscape.use(edgehandles);
 
-const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAlternativeForm,getMinimalForm,getFromJavaBackend,setGeneratedRegex}) => {
+const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAlternativeForm,getMinimalForm,getFromJavaBackend,setGeneratedRegex,getTransitionFunctions,getTransitionTable}) => {
   const cyRef = useRef();
   const [cy,setCy] = useState(null);
   const [nodeID] = useState(1);
@@ -20,9 +20,9 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
 
   const [edges] = useState();
 
-  const generateRegex = async (value) => {
-    console.log(cy.json())
-    console.log(cy.json().elements)
+  const generateRegex = async () => {
+    //console.log(cy.json())
+    //console.log(cy.json().elements)
     try {
       const response = await fetch(
         `http://localhost:8080/api/graph/validate/`,
@@ -37,14 +37,16 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
 
       if (response.ok) {
         const data = await response.text();
-        console.log("Response from Java backend:", data);
+        //console.log("Response from Java backend:", data);
         setDrawingMode(false)
-        //setValidationResult(true);
+        setValidationResult(true);
         setGeneratedRegex(data)
         sendToJavaBackend(data)
-        getAlternativeForm();
+        /*getAlternativeForm();
         getMinimalForm();
         getFromJavaBackend();
+        getTransitionFunctions();
+        getTransitionTable();*/
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -53,7 +55,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     }
   };
 
-  const createAlternative = (value) => {
+  const createAlternative = () => {
     cy.add([
       {
         group: "nodes",
@@ -78,7 +80,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     ]);
     setAlternativeNodeID(alternativeNodeID+1)
   }
-  const createVolume = (value) => {
+  const createVolume = () => {
     cy.add([
       {
         group: "nodes",
@@ -115,7 +117,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     ]);
     setVolumeNodeID(volumeNodeID+1)
   }
-  const createTransparency = (value) => {
+  const createTransparency = () => {
     cy.add([
       {
         group: "nodes",
@@ -159,7 +161,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
       const alternativePrefix = parts[0];
       const number = parts[2];
       const correspondingNode = alternativePrefix + (parts[1] === "Start" ? "End" : "Start") + number;
-      console.log(correspondingNode)
+      //console.log(correspondingNode)
       return correspondingNode;
     }
     return null;
@@ -269,12 +271,12 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
 
       const source = sourceNode.data().id;
       const target = targetNode.data().id;
-      console.log(source);
-      console.log(target);
-      console.log(event);
-      console.log(sourceNode);
-      console.log(targetNode);
-      console.log(addedEdge);
+      //console.log(source);
+      //console.log(target);
+      //console.log(event);
+      //console.log(sourceNode);
+      //console.log(targetNode);
+      //console.log(addedEdge);
 
       if (targetNode.data().id === "start") {
         newCy.remove(addedEdge);
@@ -305,7 +307,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
         const currentNodeId = nodeid++;
         const position = event.position;
 
-        console.log(nodeID);
+        //console.log(nodeID);
 
         let label = prompt("Enter label for the new node:");
 
@@ -323,7 +325,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
             alert("Please enter either 0 or 1 characters.");
           }
         }
-        console.log(label);
+        //console.log(label);
 
         if (label !== null && label.trim() !== "") {
           newCy.add([
@@ -383,12 +385,12 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
 
     document
       .querySelector("#draw-on")
-      .addEventListener("click", function (evt) {
+      .addEventListener("click", function () {
         eh.enableDrawMode();
       });
     document
       .querySelector("#draw-off")
-      .addEventListener("click", function (evt) {
+      .addEventListener("click", function () {
         eh.disableDrawMode();
       });
 
@@ -399,7 +401,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
   }, [nodes, edges, nodeID]);
 
   useEffect(() => {
-    console.log(nodes);
+    //console.log(nodes);
   }, [nodes]);
 
   return (

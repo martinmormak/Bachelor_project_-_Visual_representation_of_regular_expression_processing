@@ -137,7 +137,7 @@ public class RegexInput {
     public String getFunctions(){
         if(regexNode!=null){
             TransitionTable transitionTable=new TransitionTable(regexNode);
-            transitionTable.functionsToJSON();
+            return transitionTable.functionsToJSON();
         }
         return null;
     }

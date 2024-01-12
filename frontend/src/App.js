@@ -1,6 +1,8 @@
 import React, { useState } from "react";
-import GraphComponent from "./graph";
 import Input from "./input";
+import GraphComponent from "./graph";
+import FunctionsComponent from "./functions";
+import TableComponent from "./table";
 import Drawing from "./drawing";
 
 export default function App() {
@@ -9,6 +11,10 @@ export default function App() {
   const [generatedRegex, setGeneratedRegex] = useState("");
   const [alternativeRegexForm, setAlternativeRegexForm] = useState("");
   const [minimalRegexForm, setMinimalRegexForm] = useState(null);
+  const [transitionFunctions, setTransitionFunctions] = useState(null);
+  const [functionsArray,setFunctionsArray] = useState(null);
+  const [functionsCount,setFunctionsCount] = useState(0)
+  const [transitionTable, setTransitionTable] = useState(null);
   const [validationResult, setValidationResult] = useState(null);
 
   const sendToJavaBackend = async (value) => {
@@ -26,11 +32,13 @@ export default function App() {
 
       if (response.ok) {
         const data = await response.text();
-        console.log("Response from Java backend:", data);
+        //console.log("Response from Java backend:", data);
         setValidationResult(true);
-        getAlternativeForm();
-        getMinimalForm();
-        getFromJavaBackend();
+        await getAlternativeForm();
+        await getMinimalForm();
+        await getFromJavaBackend();
+        await getTransitionFunctions();
+        await getTransitionTable();
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -40,7 +48,7 @@ export default function App() {
     }
   };
 
-  const getAlternativeForm = async (value) => {
+  const getAlternativeForm = async () => {
     try {
       const response = await fetch(
           `http://localhost:8080/api/input/alternative`,
@@ -54,7 +62,7 @@ export default function App() {
 
       if (response.ok) {
         const alternativeRegexForm = await response.text();
-        console.log("Alternative form", alternativeRegexForm);
+        //console.log("Alternative form", alternativeRegexForm);
         setAlternativeRegexForm(alternativeRegexForm);
       } else {
         throw new Error("Network response was not ok.");
@@ -64,7 +72,7 @@ export default function App() {
     }
   };
 
-  const getMinimalForm = async (value) => {
+  const getMinimalForm = async () => {
     try {
       const response = await fetch(`http://localhost:8080/api/input/minimal`, {
         method: "GET",
@@ -75,8 +83,60 @@ export default function App() {
 
       if (response.ok) {
         const minimalRegexForm = await response.text();
-        console.log("Minimal form", minimalRegexForm, ".");
+        //console.log("Minimal form", minimalRegexForm, ".");
         setMinimalRegexForm(minimalRegexForm);
+      } else {
+        throw new Error("Network response was not ok.");
+      }
+    } catch (error) {
+      console.error("There was a problem with the fetch operation:", error);
+    }
+  };
+
+  const getTransitionFunctions = async () => {
+    try {
+      const response = await fetch(`http://localhost:8080/api/input/functions`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (response.ok) {
+        const transitionFunctions = await response.text();
+        //console.log(JSON.parse(transitionFunctions));
+        setTransitionFunctions(JSON.parse(transitionFunctions));
+        setFunctionsArray(JSON.parse(transitionFunctions).map(transition => {
+          if (transition.input === null) {
+            return `q<sub>${transition.nextState}</sub> = ${transition.value.replaceAll('.', '<span class="token">.</span>')}`;
+          } else if (transition.nextState === null) {
+            return `&delta;(q<sub>${transition.state}</sub>, ${transition.input}) = ${transition.value}`;
+          }  {
+            return `&delta;(q<sub>${transition.state}</sub>, ${transition.input}) = ${transition.value.replaceAll('.', '<span class="token">.</span>')} = q<sub>${transition.nextState}</sub>`;
+          }
+        }));
+        setFunctionsCount(0);
+      } else {
+        throw new Error("Network response was not ok.");
+      }
+    } catch (error) {
+      console.error("There was a problem with the fetch operation:", error);
+    }
+  };
+
+  const getTransitionTable = async () => {
+    try {
+      const response = await fetch(`http://localhost:8080/api/input/table`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (response.ok) {
+        const transitionTable = await response.text();
+        //console.log(JSON.parse(transitionTable));
+        setTransitionTable(JSON.parse(transitionTable));
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -99,7 +159,7 @@ export default function App() {
       if (response.ok) {
         const data = await response.text();
         setElements(JSON.parse(data));
-        console.log(data);
+        //console.log(JSON.parse(data));
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -127,13 +187,19 @@ export default function App() {
                  setMinimalRegexForm={setMinimalRegexForm}
                  validationResult={validationResult}
                  setValidationResult={setValidationResult}
-                 sendToJavaBackend={sendToJavaBackend}/>
+                 sendToJavaBackend={sendToJavaBackend}
+                 getTransitionFunctions={getTransitionFunctions}
+                 getTransitionTable={getTransitionTable}/>
           <GraphComponent elements={elements} />
+          <FunctionsComponent functionsArray={functionsArray}
+                              functionsCount={functionsCount}
+                              setFunctionsCount={setFunctionsCount}/>
+          <TableComponent transitionTable={transitionTable} />
         </div>
       ) : (
         <div>
           <Drawing setDrawingMode={setDrawingMode}
-                   setValidationResult={validationResult}
+                   setValidationResult={setValidationResult}
                    sendToJavaBackend={sendToJavaBackend}
                    getAlternativeForm={getAlternativeForm}
                    getMinimalForm={getMinimalForm}

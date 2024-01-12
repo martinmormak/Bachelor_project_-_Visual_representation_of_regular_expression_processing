@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import generateRandomRegex from "./generator";
 
 const Input = ({ generatedRegex,setGeneratedRegex,alternativeRegexForm,setAlternativeRegexForm,minimalRegexForm,setMinimalRegexForm,validationResult,setValidationResult,sendToJavaBackend }) => {

@@ -78,39 +78,29 @@ public class TransitionTable {
     }
 
     public String functionsToJSON() {
-        for(int index = 0; index < listOfStates.size(); index++) {
-            RegexNode q = listOfStates.get(index);
-            System.out.println('q'+String.valueOf(index)+':'+q);
-            //System.out.println('q'+String.valueOf(index)+':'+q.modifiedToString());
-        }
-        String string="{\n"+listOfStates.get(0).normalToString()+" = q0,\n";
+        String string="[\n{\"state\": null, \"input\": null, \"nextState\": \"0\", \"value\": \""+listOfStates.get(0).functionToString()+"\"}";
         for(int index=0; index<listOfStates.size();index++){
             int idx=0;
             for (int stateIndex: table.get(index)){
                 if(stateIndex!=-1){
-                    string=string+"δ(q"+index+','+listOfCharacters.get(idx)+") = "+listOfStates.get(stateIndex).functionToString()+" = q"+stateIndex;
+                    string=string+",\n{\"state\": \""+index+"\", \"input\": \""+listOfCharacters.get(idx)+"\", \"nextState\": \""+stateIndex+"\", \"value\": \""+listOfStates.get(stateIndex).functionToString()+"\"}";
                 }else {
-                    string=string+"δ(q"+index+','+listOfCharacters.get(idx)+") = ⊥";
-                }
-                if(idx!=listOfCharacters.size()-1||index!=listOfStates.size()-1) {
-                    string = string + ",\n";
-                }else {
-                    string = string + "\n";
+                    string=string+",\n{\"state\": \""+index+"\", \"input\": \""+listOfCharacters.get(idx)+"\", \"nextState\": null, \"value\": \"⊥\"}";
                 }
                 idx++;
             }
         }
-        string=string+"}";
+        string=string+"\n]";
         return string;
     }
 
     public String tableToJSON() {
-        String string="{\n\"transitions\": [";
+        String string="{\n\"transitions\": [\n";
         for(int index=0; index<listOfStates.size();index++){
-            string=string+"{\n\"state\": \"q"+index+"\"\n\"transitions\": {";
+            string=string+"{\n\"state\": \"q"+index+"\",\n\"transitions\": {";
             int idx=0;
             for (int stateIndex: table.get(index)){
-                string=string+"\n\""+listOfCharacters.get(idx)+"\": {\n\"id\": \"q"+index+listOfCharacters.get(idx)+"-cell\",\n\"nexState\": ";
+                string=string+"\n\""+listOfCharacters.get(idx)+"\": {\n\"id\": \"q"+index+listOfCharacters.get(idx)+"-cell\",\n\"nextState\": ";
                 if(stateIndex!=-1){
                     string=string+"\"q"+stateIndex+"\"";
                 }else {
@@ -124,7 +114,7 @@ public class TransitionTable {
                 idx++;
             }
             if(index!=listOfStates.size()-1) {
-                string=string+"\n}\n},";
+                string=string+"\n}\n},\n";
             }else {
                 string=string+"\n}\n}";
             }
