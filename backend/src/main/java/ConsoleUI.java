@@ -1,10 +1,11 @@
+import cFileControllers.FileHandler;
 import gramatics.ModifiedRegexParser;
 import gramatics.NormalRegexParser;
 import graph.Graph;
 import graph.Node;
 import helpClases.NodeWithInt;
 import nodes.RegexNode;
-import transitionFinction.TransitionTable;
+import transitionFunction.TransitionTable;
 
 import java.io.StringReader;
 
@@ -40,6 +41,7 @@ public class ConsoleUI {
             System.out.println(node);
             System.out.println(node.normalToString());
             System.out.println(node.modifiedToString());
+
             boolean wasChanged = true;
             while (wasChanged) {
                 wasChanged = node.minimize();
@@ -49,9 +51,11 @@ public class ConsoleUI {
                     wasChanged = node.convert();
                 }
             }
+
             System.out.println(node);
             System.out.println(node.normalToString());
             System.out.println(node.modifiedToString());
+
             int coordinateX = 50;
             int coordinateY = 50;
             Graph graph = new Graph();
@@ -60,9 +64,17 @@ public class ConsoleUI {
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
             String graphString = graph.toString();
+
             TransitionTable transitionTable= new TransitionTable(node);
             System.out.println(transitionTable);
             System.out.println(transitionTable.functionsToJSON());
+
+            /*String currentPath = System.getProperty("user.dir");
+
+            System.out.println("Current working directory: " + currentPath);*/
+            String generatedCCode = transitionTable.tableToCFile();
+            String fileName = System.getProperty("user.dir")+"/code/generated_code.c";
+            FileHandler.writeToFile(fileName, generatedCCode);
             //System.out.println(transitionTable.tableToJSON());
             //System.out.println(graphString);
             //System.out.println(graph.reverseConverting());

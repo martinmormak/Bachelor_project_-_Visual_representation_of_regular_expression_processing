@@ -1,4 +1,4 @@
-package transitionFinction;
+package transitionFunction;
 
 import nodes.RegexNode;
 
@@ -120,6 +120,107 @@ public class TransitionTable {
             }
         }
         string=string + "\n]\n}";
+        return string;
+    }
+
+    public String tableToCFile(){
+        String string = "#include <stdio.h>\n#include <string.h>\n\nint state;\nint end;";
+        for(int index=0; index<listOfStates.size();index++){
+            boolean isFirst=true;
+            string=string+"\n\nvoid q"+index+" (char c){\n\t";
+            int idx=0;
+            for (int stateIndex: table.get(index)){
+                if(stateIndex!=-1){
+                    isFirst=false;
+                    string=string+
+                            "if(c=='"+listOfCharacters.get(idx)+"'){\n" +
+                            "\t\tstate="+stateIndex+";\n" +
+                            "\t}else ";
+                }
+                idx++;
+            }
+            if(isFirst) {
+                string = string +
+                        "\tstate=-1;\n" +
+                        "}";
+            }else {
+                string = string +
+                        "{\n" +
+                        "\t\tstate=-1;\n" +
+                        "\t}\n" +
+                        "}";
+            }
+        }
+        //add parser
+        string=string+
+                "\n\nint parser(char s[]){\n" +
+                "\tstate=0;\n" +
+                "\tend=-1;\n" +
+                "\tfor(size_t i=0;i<strlen(s);i++){\n" +
+                "\t\tchar c=s[i];\n" +
+                "\t\tswitch(state){\n";
+        for(int index=0; index<listOfStates.size();index++) {
+            string=string+
+                    "\t\t\tcase "+index+":{\n";
+            if(listOfStates.get(index).functionToString().charAt(listOfStates.get(index).functionToString().length()-1)=='.'){
+                string=string+
+                        "\t\t\t\tend=i;\n";
+            }
+            string=string+
+                    "\t\t\t\tq"+index+"(c);\n" +
+                    "\t\t\t\tbreak;\n" +
+                    "\t\t\t}\n";
+        }
+        string=string+
+                "\t\t\tcase -1:{\n" +
+                "\t\t\t\treturn end;\n" +
+                "\t\t\t}\n" +
+                "\t\t\tdefault:{\n" +
+                "\t\t\t\tbreak;\n" +
+                "\t\t\t}\n" +
+                "\t\t}\n" +
+                "\t}\n" +
+                "\treturn end;\n" +
+                "}";
+        //add parseString
+        string=string+
+                "\n\nint parseString(char inputString[]){\n" +
+                "\tsize_t length=strlen(inputString);\n" +
+                "\tint countParsedString=0;\n" +
+                "\tfor(size_t i=0;i<length;){\n" +
+                "\t\tchar substring[length - i + 1];\n" +
+                "\t\tstrcpy(substring, &inputString[i]);\n" +
+                "\t\tint idx=parser(substring);\n" +
+                "\t\tif(idx!=-1){\n" +
+                "\t\t\tprintf(\"Next parsed string [%lld;%lld]: \",i+1,i+idx);\n" +
+                "\t\t\tfor(int x=0;x<idx;x++){\n" +
+                "\t\t\t\tprintf(\"%c\",substring[x]);\n" +
+                "\t\t\t}\n" +
+                "\t\t\tprintf(\"\\n\");\n" +
+                "\t\t\tcountParsedString++;\n" +
+                "\t\t\ti=i+idx;\n" +
+                "\t\t}else{\n" +
+                "\t\t\ti=i+1;\n" +
+                "\t\t}\n" +
+                "\t\tstate=0;\n" +
+                "\t}\n" +
+                "\t//printf(\"%d\\n\",countParsedString);\n" +
+                "\treturn countParsedString;\n" +
+                "}";
+        //add main
+        string=string+
+                "\n\nint main(){\n" +
+                "\tprintf(\"Enter your input string: \");\n" +
+                "\tchar inputString[1000];\n" +
+                "\tfgets(inputString,1000,stdin);\n" +
+                "\tint countParsedString=parseString(inputString);\n" +
+                "\tif(countParsedString!=0) {\n" +
+                "\t\tprintf(\"I found %d parsed strings from your input string.\\n\", countParsedString);\n" +
+                "\t} else{\n" +
+                "\t\tprintf(\"I don't found parse string from your input string.\\n\");\n" +
+                "\t}\n" +
+                "\treturn 0;\n" +
+                "}";
         return string;
     }
 

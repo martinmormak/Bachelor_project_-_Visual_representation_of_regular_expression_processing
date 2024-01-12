@@ -1,16 +1,21 @@
 package server.webservice;
 
+import cFileControllers.FileHandler;
 import gramatics.ModifiedRegexParser;
 import gramatics.NormalRegexParser;
 import graph.Graph;
 import graph.Node;
 import helpClases.NodeWithInt;
 import nodes.RegexNode;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import transitionFinction.TransitionTable;
+import transitionFunction.TransitionTable;
 
+import java.io.File;
 import java.io.StringReader;
 
 
@@ -147,6 +152,29 @@ public class RegexInput {
         if(regexNode!=null){
             TransitionTable transitionTable=new TransitionTable(regexNode);
             return transitionTable.tableToJSON();
+        }
+        return null;
+    }
+
+    @GetMapping("/code")
+    public ResponseEntity<FileSystemResource> getCCode(){
+        if(regexNode!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNode);
+            String generatedCCode = transitionTable.tableToCFile();
+            String fileName = "/path/to/your/generated/code/generated_code.c";
+            FileHandler.writeToFile(fileName, generatedCCode);
+
+            File file = new File(fileName);
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + file.getName());
+
+            return ResponseEntity
+                    .ok()
+                    .headers(headers)
+                    .contentLength(file.length())
+                    .contentType(MediaType.parseMediaType("application/octet-stream"))
+                    .body(new FileSystemResource(file));
         }
         return null;
     }

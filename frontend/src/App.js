@@ -3,6 +3,7 @@ import Input from "./input";
 import GraphComponent from "./graph";
 import FunctionsComponent from "./functions";
 import TableComponent from "./table";
+import CodeComponent from "./code";
 import Drawing from "./drawing";
 
 export default function App() {
@@ -195,6 +196,7 @@ export default function App() {
                               functionsCount={functionsCount}
                               setFunctionsCount={setFunctionsCount}/>
           <TableComponent transitionTable={transitionTable} />
+          <CodeComponent />
         </div>
       ) : (
         <div>
