@@ -68,13 +68,13 @@ public class TransitionTable {
                 characterIndex++;
             }
         }
-        /*for(int index = 0; index < listOfStates.size(); index++) {
+        for(int index = 0; index < listOfStates.size(); index++) {
             RegexNode q = listOfStates.get(index);
             System.out.println('q'+String.valueOf(index)+':'+q);
             //System.out.println('q'+String.valueOf(index)+':'+q.modifiedToString());
         }
         //System.out.println(table);
-        System.out.println(this);*/
+        System.out.println(this);
     }
 
     public String functionsToJSON() {

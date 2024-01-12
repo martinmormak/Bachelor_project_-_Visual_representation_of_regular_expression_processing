@@ -72,9 +72,9 @@ public class ConsoleUI {
             /*String currentPath = System.getProperty("user.dir");
 
             System.out.println("Current working directory: " + currentPath);*/
-            String generatedCCode = transitionTable.tableToCFile();
+            /*String generatedCCode = transitionTable.tableToCFile();
             String fileName = System.getProperty("user.dir")+"/code/generated_code.c";
-            FileHandler.writeToFile(fileName, generatedCCode);
+            FileHandler.writeToFile(fileName, generatedCCode);*/
             //System.out.println(transitionTable.tableToJSON());
             //System.out.println(graphString);
             //System.out.println(graph.reverseConverting());

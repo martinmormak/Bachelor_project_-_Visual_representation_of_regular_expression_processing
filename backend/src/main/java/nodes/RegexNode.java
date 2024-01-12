@@ -1337,22 +1337,29 @@ public class RegexNode implements Cloneable {
         boolean thisOverflow = false;
         boolean childrenOverflow = false;
         if (this.type == RegexNodeEnum.EMPTY) {
+            boolean bufferChildrenOverflow=false;
             for(int index = 0;index<this.list.size();index++){
                 if(index<newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
                     int offset=1;
                     while (childrenOverflow) {
+                        bufferChildrenOverflow=false;
                         if(index + offset < newState.list.size()){
                             childrenOverflow = newState.list.get(index + offset).addTokens();
                         }else {
-                            childrenOverflow =false;
+                            bufferChildrenOverflow=true;
+                            childrenOverflow =false;//here i need buffer children owerflow and after break;
                             if(booleanBuffer) {
+                                bufferChildrenOverflow=false;
                                 newState.addTokenToTheEnd();
                                 isRoot=booleanBuffer;
                             }
                             //break;
                         }
                         offset++;
+                    }
+                    if(bufferChildrenOverflow){
+                        childrenOverflow=bufferChildrenOverflow;
                     }
                 }
             }
@@ -1406,6 +1413,7 @@ public class RegexNode implements Cloneable {
             thisOverflow=childrenOverflow;
         } else if (this.type == RegexNodeEnum.REPEAT) {
         } else if (this.type == RegexNodeEnum.VOLUME) {
+            childrenOverflow=false;
             for(int index = 0;index<this.list.size();index++){
                 if(index<newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
@@ -1422,7 +1430,8 @@ public class RegexNode implements Cloneable {
                     }
                 }
             }
-            thisOverflow=true;
+            //thisOverflow=true; //[b|a{a}](c|d)a{xy} this have problem i change with next line
+            thisOverflow=childrenOverflow;
         } else if (this.type == RegexNodeEnum.TOKEN) {
             this.type=RegexNodeEnum.CHARACTER;
             if(character == this.value.charAt(0)) {
