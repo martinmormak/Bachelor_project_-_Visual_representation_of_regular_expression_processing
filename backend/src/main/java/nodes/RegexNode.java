@@ -1414,6 +1414,7 @@ public class RegexNode implements Cloneable {
         } else if (this.type == RegexNodeEnum.REPEAT) {
         } else if (this.type == RegexNodeEnum.VOLUME) {
             childrenOverflow=false;
+            boolean bufferChildrenOverflow=false;
             for(int index = 0;index<this.list.size();index++){
                 if(index<newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
@@ -1421,12 +1422,16 @@ public class RegexNode implements Cloneable {
                     while (childrenOverflow) {
                         if(index + offset < newState.list.size()){
                             childrenOverflow = newState.list.get(index + offset).addTokens();
+                            bufferChildrenOverflow=childrenOverflow;
                         }else {
                             /*childrenOverflow =false;
                             newState.addTokenToTheEnd();*/
                             break;
                         }
                         offset++;
+                    }
+                    if(bufferChildrenOverflow){
+                        childrenOverflow=bufferChildrenOverflow;
                     }
                 }
             }

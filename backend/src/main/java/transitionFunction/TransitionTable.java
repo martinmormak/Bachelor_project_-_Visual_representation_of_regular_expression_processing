@@ -95,7 +95,7 @@ public class TransitionTable {
     }
 
     public String tableToJSON() {
-        String string="{\n\"transitions\": [\n";
+        /*String string="{\n\"transitions\": [\n";
         for(int index=0; index<listOfStates.size();index++){
             string=string+"{\n\"state\": \"q"+index+"\",\n\"transitions\": {";
             int idx=0;
@@ -120,6 +120,23 @@ public class TransitionTable {
             }
         }
         string=string + "\n]\n}";
+        return string;*/
+        String string="[";
+        for(int index=0; index<listOfStates.size();index++){
+            int idx=0;
+            for (int stateIndex: table.get(index)){
+                string=string+"\n{\"id\": \"q"+index+listOfCharacters.get(idx)+"-cell\",\"value\": ";
+                if(stateIndex!=-1){
+                    string=string+"\"q"+stateIndex+"\"";
+                }else {
+                    string=string+"\"⊥\"";
+                }
+                string = string + "},";
+                idx++;
+            }
+        }
+        string=string.substring(0,string.length()-1);
+        string=string + "\n]";
         return string;
     }
 

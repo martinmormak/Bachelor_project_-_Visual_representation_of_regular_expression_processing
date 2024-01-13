@@ -19,7 +19,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
                     html += '<a class="function" id="q' + number + letter + '-function">' + functionsArray[i] + '</a>';
                     html += '</div>';
                 } else {
-                    console.log(inputString);
+                    //console.log(inputString);
                     html += '<div class="function-container" id="q0-function">';
                     html += '<a class="function" id="q0-function">' + functionsArray[i] + '</a>';
                     html += '</div>';
@@ -31,7 +31,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
 
     function showAllFunctions() {
         if(functionsArray!=null) {
-            functionsCount = functionsArray.length - 1
+            setFunctionsCount(functionsArray.length - 1);
             generateFunctionHTML(); // Regenerate HTML to show up to the selected index
             var functions = document.querySelectorAll('.function-container');
             functions.forEach(function (func, i) {
@@ -44,7 +44,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
     function showNextFunction() {
         if(functionsArray!=null) {
             if (functionsCount < functionsArray.length - 1) {
-                functionsCount = functionsCount + 1;
+                setFunctionsCount(functionsCount + 1);
             }
             generateFunctionHTML(); // Regenerate HTML to show up to the selected index
             var functions = document.querySelectorAll('.function-container');
@@ -58,7 +58,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
     function showPreviousFunction() {
         if(functionsArray!=null) {
             if (functionsCount > 0) {
-                functionsCount = functionsCount - 1;
+                setFunctionsCount(functionsCount - 1);
             }
             generateFunctionHTML(); // Regenerate HTML to show up to the selected index
             var functions = document.querySelectorAll('.function-container');
@@ -84,7 +84,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
             dynamicElement.addEventListener('mouseover', function () {
                 // Get the full function ID from the hovered function
                 var fullFunctionId = dynamicElement.id;
-                console.log(fullFunctionId)
+                //console.log(fullFunctionId)
 
                 // Split the ID using the '-' character
                 var parts = fullFunctionId.split('-');
@@ -94,11 +94,11 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
 
                 // Form the corresponding result cell ID in the table
                 var resultCellId = functionId + '-cell';
-                console.log(resultCellId)
+                //console.log(resultCellId)
 
                 // Find the corresponding result cell in the table
                 var resultCell = document.getElementById(resultCellId);
-                console.log(resultCell)
+                //console.log(resultCell)
 
                 // Add your action here, for example, changing the background color
                 if (resultCell) {
@@ -112,7 +112,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
             dynamicElement.addEventListener('mouseout', function () {
                 // Get the full function ID from the hovered function
                 var fullFunctionId = dynamicElement.id;
-                console.log(fullFunctionId)
+                //console.log(fullFunctionId)
 
                 // Split the ID using the '-' character
                 var parts = fullFunctionId.split('-');
@@ -122,71 +122,11 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
 
                 // Form the corresponding result cell ID in the table
                 var resultCellId = functionId + '-cell';
-                console.log(resultCellId)
+                //console.log(resultCellId)
 
                 // Find the corresponding result cell in the table
                 var resultCell = document.getElementById(resultCellId);
-                console.log(resultCell)
-
-                // Add your action here, for example, changing the background color
-                if (resultCell) {
-                    dynamicElement.style.backgroundColor = '';
-                    dynamicElement.style.color = 'black';
-                    resultCell.style.backgroundColor = '';
-                    resultCell.style.color = 'black';
-                }
-            });
-        });
-
-        var dynamicElements = document.querySelectorAll('.transition-table-table td');
-
-        dynamicElements.forEach(function (dynamicElement) {
-            dynamicElement.addEventListener('mouseover', function () {
-                // Get the full function ID from the hovered function
-                var fullFunctionId = dynamicElement.id;
-                console.log(fullFunctionId)
-
-                // Split the ID using the '-' character
-                var parts = fullFunctionId.split('-');
-
-                // Extract the relevant part (assuming it's always the first part)
-                var functionId = parts[0];
-
-                // Form the corresponding result cell ID in the table
-                var resultCellId = functionId + '-function';
-                console.log(resultCellId)
-
-                // Find the corresponding result cell in the table
-                var resultCell = document.getElementById(resultCellId);
-                console.log(resultCell)
-
-                // Add your action here, for example, changing the background color
-                if (resultCell) {
-                    dynamicElement.style.backgroundColor = '#525B76CC';
-                    dynamicElement.style.color = 'white';
-                    resultCell.style.backgroundColor = '#525B76CC';
-                    resultCell.style.color = 'white';
-                }
-            });
-
-            dynamicElement.addEventListener('mouseout', function () {
-                // Get the full function ID from the hovered function
-                var fullFunctionId = dynamicElement.id;
-                console.log(fullFunctionId)
-
-                // Split the ID using the '-' character
-                var parts = fullFunctionId.split('-');
-
-                // Extract the relevant part (assuming it's always the first part)
-                var functionId = parts[0];
-
-                // Form the corresponding result cell ID in the table
-                var resultCellId = functionId + '-function';
-                console.log(resultCellId)
-
-                // Find the corresponding result cell in the table
-                var resultCell = document.getElementById(resultCellId);
-                console.log(resultCell)
+                //console.log(resultCell)
 
                 // Add your action here, for example, changing the background color
                 if (resultCell) {

@@ -32,7 +32,7 @@ export default function App() {
       );
 
       if (response.ok) {
-        const data = await response.text();
+        //const data = await response.text();
         //console.log("Response from Java backend:", data);
         setValidationResult(true);
         await getAlternativeForm();
@@ -112,7 +112,7 @@ export default function App() {
             return `q<sub>${transition.nextState}</sub> = ${transition.value.replaceAll('.', '<span class="token">.</span>')}`;
           } else if (transition.nextState === null) {
             return `&delta;(q<sub>${transition.state}</sub>, ${transition.input}) = ${transition.value}`;
-          }  {
+          }else  {
             return `&delta;(q<sub>${transition.state}</sub>, ${transition.input}) = ${transition.value.replaceAll('.', '<span class="token">.</span>')} = q<sub>${transition.nextState}</sub>`;
           }
         }));
@@ -136,8 +136,32 @@ export default function App() {
 
       if (response.ok) {
         const transitionTable = await response.text();
-        //console.log(JSON.parse(transitionTable));
-        setTransitionTable(JSON.parse(transitionTable));
+        console.log(transitionTable);
+        console.log(JSON.parse(transitionTable));
+        //setTransitionTable(JSON.parse(transitionTable));
+
+        const parsedData = JSON.parse(transitionTable);
+
+        const groupedData = parsedData.reduce((acc, item) => {
+          const match = item.id.match(/^(q\d+)[A-Za-z0-9]/); // Extract the prefix excluding the last character
+          if (match) {
+            const prefix = match[1];
+            if (!acc[prefix]) {
+              acc[prefix] = [];
+            }
+
+            acc[prefix].push({
+              id: item.id,
+              value: item.value,
+            });
+          }
+
+          return acc;
+        }, {});
+
+        setTransitionTable(groupedData);
+
+        console.log(groupedData);
       } else {
         throw new Error("Network response was not ok.");
       }
@@ -195,7 +219,8 @@ export default function App() {
           <FunctionsComponent functionsArray={functionsArray}
                               functionsCount={functionsCount}
                               setFunctionsCount={setFunctionsCount}/>
-          <TableComponent transitionTable={transitionTable} />
+          <TableComponent transitionTable={transitionTable}
+                          functionsCount={functionsCount} />
           <CodeComponent />
         </div>
       ) : (
