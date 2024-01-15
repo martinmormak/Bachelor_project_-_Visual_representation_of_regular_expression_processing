@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import './graph.css'
 import CytoscapeComponent from "react-cytoscapejs";
 
 import Save from "./save";
@@ -7,14 +8,9 @@ const GraphComponent = ({ elements }) => {
   const cyRef = useRef(null);
 
   return (
-    <div>
-      <CytoscapeComponent
+    <div className="transition-diagram">
+      <CytoscapeComponent className="transition-diagram-field"
         elements={elements}
-        style={{
-          width: 600,
-          height: 600,
-          backgroundColor: "#f0f0f0",
-        }}
         stylesheet={[
           {
             selector: "node",

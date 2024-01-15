@@ -1,4 +1,5 @@
 import React from "react";
+import "./input.css";
 import generateRandomRegex from "./generator";
 
 const Input = ({ generatedRegex,setGeneratedRegex,alternativeRegexForm,setAlternativeRegexForm,minimalRegexForm,setMinimalRegexForm,validationResult,setValidationResult,sendToJavaBackend }) => {
@@ -27,6 +28,8 @@ const Input = ({ generatedRegex,setGeneratedRegex,alternativeRegexForm,setAltern
   const clearRegex = () => {
     setGeneratedRegex("");
     setValidationResult(null);
+    setMinimalRegexForm(null);
+    setAlternativeRegexForm(null);
   };
 
   /*const sendToJavaBackend = async (value) => {
@@ -115,47 +118,54 @@ const Input = ({ generatedRegex,setGeneratedRegex,alternativeRegexForm,setAltern
 
   return (
     <div>
-      <div>
+      <div className="regex-input-textbox">
+        <h3 htmlFor="regex">Input regular expression</h3>
         <input
-          type="text"
-          value={generatedRegex}
-          onChange={handleInputChange}
-          style={inputStyle}
+            type="text"
+            title={"regexInput"}
+            placeholder={"regular(expression)?"}
+            value={generatedRegex}
+            onChange={handleInputChange}
+            style={inputStyle}
         ></input>
       </div>
-      <div>
+      <div className="regex-input-buttons">
         <button onClick={generateRegex}>Generate Example Regex</button>
         <button onClick={clearRegex}>Clear Input</button>
       </div>
-      {alternativeRegexForm !== null ? (
-        alternativeRegexForm !== "" ? (
-          <div>
-            <p>Alternative form</p>
-            <p>{alternativeRegexForm}</p>
-          </div>
-        ) : (
-          <div>
-            <p>No regex entered</p>
-          </div>
-        )
-      ) : (
-        <div>
-          <p>No regex entered</p>
-        </div>
-      )}
-      {minimalRegexForm !== null &&
-        (minimalRegexForm !== "" ? (
-          <div>
-            <p>Minimal form</p>
-            <p>{minimalRegexForm}</p>
-          </div>
-        ) : (
-          generatedRegex !== "" && (
-            <div>
-              <p>Entered regex have minimal form</p>
+      <div className="regex-informative-text">
+        {alternativeRegexForm !== null ? (
+          alternativeRegexForm !== "" ? (
+            <div className="alternative_regex_form">
+              <p>Alternative form</p>
+              <p>{alternativeRegexForm}</p>
+            </div>
+          ) : (
+            <div className="no-regex-entered">
+              <p>No regex entered</p>
+              <p>Pleas enter your regex</p>
             </div>
           )
-        ))}
+        ) : (
+          <div className="no-regex-entered">
+            <p>No regex entered</p>
+            <p>Pleas enter your regex</p>
+          </div>
+        )}
+        {minimalRegexForm !== null &&
+          (minimalRegexForm !== "" ? (
+            <div className="minimal_regex_form">
+              <p>Minimal form</p>
+              <p>{minimalRegexForm}</p>
+            </div>
+          ) : (
+            generatedRegex !== "" && (
+              <div className="regex-in-minimal-form">
+                <p>Entered regex have minimal form</p>
+              </div>
+            )
+          ))}
+      </div>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import './save.css';
 const base64toBlob = (base64, mime) => {
   const byteString = atob(base64.split(",")[1]);
   const ab = new ArrayBuffer(byteString.length);
@@ -79,7 +80,7 @@ const Save = ({ cyRef }) => {
   };
 
   return (
-    <div>
+    <div className="transition-diagram-button">
       <button onClick={handleSaveSVG}>Save as SVG</button>
       <button onClick={handleSavePNG}>Save as PNG</button>
     </div>

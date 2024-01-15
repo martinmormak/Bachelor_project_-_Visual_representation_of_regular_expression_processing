@@ -1,0 +1,22 @@
+body{
+    background-color: white;
+}
+
+input{
+    /*border-color: #FF0000;*/
+    border-width: medium;
+    outline: none;
+    padding: 0.25rem;
+}
+
+.body button{
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background-color: #201E50;
+    color: white;
+}
+
+.transition-function-and-table{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}

@@ -1,9 +1,15 @@
 import React, { useEffect } from "react";
+import "./functions.css";
 
 const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount }) => {
     useEffect(() => {
-        //console.log(functionArray)
-    }, [functionsArray]);
+        generateFunctionHTML();
+        var functions = document.querySelectorAll('.function-container');
+        functions.forEach(function (func, i) {
+            func.style.display = i <= functionsCount ? 'block' : 'none';
+        });
+        addEventListenerToDynamicElement();
+    }, [functionsArray, functionsCount, generateFunctionHTML]);
 
     var functionDisplay = document.getElementById("functionDisplay");
     function generateFunctionHTML() {

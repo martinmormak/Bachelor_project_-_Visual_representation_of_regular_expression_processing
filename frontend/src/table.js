@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import "./table.css"
 
 const TableComponent = ({ transitionTable, functionsCount }) => {
     useEffect(() => {
@@ -47,7 +48,7 @@ const TableComponent = ({ transitionTable, functionsCount }) => {
                     if (displayedRows <= unlockedFunctions) {
                         const row = document.createElement('tr');
                         const emptyCell = document.createElement('td');
-                        emptyCell.id = state + '-empty-cell';
+                        emptyCell.id = state + 'empty-cell';
                         emptyCell.innerHTML = 'q<sub>' + state.slice(1) + '</sub>';
                         row.appendChild(emptyCell);
 

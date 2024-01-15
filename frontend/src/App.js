@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import './App.css';
 import Input from "./input";
 import GraphComponent from "./graph";
 import FunctionsComponent from "./functions";
@@ -12,7 +13,7 @@ export default function App() {
   const [generatedRegex, setGeneratedRegex] = useState("");
   const [alternativeRegexForm, setAlternativeRegexForm] = useState("");
   const [minimalRegexForm, setMinimalRegexForm] = useState(null);
-  const [transitionFunctions, setTransitionFunctions] = useState(null);
+  //const [transitionFunctions, setTransitionFunctions] = useState(null);
   const [functionsArray,setFunctionsArray] = useState(null);
   const [functionsCount,setFunctionsCount] = useState(0)
   const [transitionTable, setTransitionTable] = useState(null);
@@ -106,7 +107,7 @@ export default function App() {
       if (response.ok) {
         const transitionFunctions = await response.text();
         //console.log(JSON.parse(transitionFunctions));
-        setTransitionFunctions(JSON.parse(transitionFunctions));
+        //setTransitionFunctions(JSON.parse(transitionFunctions));
         setFunctionsArray(JSON.parse(transitionFunctions).map(transition => {
           if (transition.input === null) {
             return `q<sub>${transition.nextState}</sub> = ${transition.value.replaceAll('.', '<span class="token">.</span>')}`;
@@ -203,7 +204,7 @@ export default function App() {
       </div>
 
       {drawingMode !== true ? (
-        <div>
+        <div className="body">
           <Input generatedRegex={generatedRegex}
                  setGeneratedRegex={setGeneratedRegex}
                  alternativeRegexForm={alternativeRegexForm}
@@ -216,11 +217,13 @@ export default function App() {
                  getTransitionFunctions={getTransitionFunctions}
                  getTransitionTable={getTransitionTable}/>
           <GraphComponent elements={elements} />
-          <FunctionsComponent functionsArray={functionsArray}
-                              functionsCount={functionsCount}
-                              setFunctionsCount={setFunctionsCount}/>
-          <TableComponent transitionTable={transitionTable}
-                          functionsCount={functionsCount} />
+          <div className="transition-function-and-table">
+            <FunctionsComponent functionsArray={functionsArray}
+                                functionsCount={functionsCount}
+                                setFunctionsCount={setFunctionsCount}/>
+            <TableComponent transitionTable={transitionTable}
+                            functionsCount={functionsCount} />
+          </div>
           <CodeComponent />
         </div>
       ) : (
