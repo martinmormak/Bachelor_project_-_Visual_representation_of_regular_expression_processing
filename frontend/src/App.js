@@ -196,18 +196,25 @@ export default function App() {
 
   return (
     <div className="App">
-      <div className="taskbar">
-        <div className="taskbar">
-          <button onClick={() => setDrawingMode(false)}>Start Page</button>
-          <button onClick={() => setDrawingMode(true)}>Drawing Page</button>
-        </div>
+      <div className="navbar">
+        {drawingMode !== true ? (
+            <ul className="taskbar">
+              <li onClick={() => setDrawingMode(false)} className="active">Start Page</li>
+              <li onClick={() => setDrawingMode(true)}>Drawing Page</li>
+            </ul>
+        ) : (
+            <ul className="taskbar">
+              <li onClick={() => setDrawingMode(false)}>Start Page</li>
+              <li onClick={() => setDrawingMode(true)} className="active">Drawing Page</li>
+            </ul>
+        )}
       </div>
 
       {drawingMode !== true ? (
-        <div className="body">
-          <Input generatedRegex={generatedRegex}
-                 setGeneratedRegex={setGeneratedRegex}
-                 alternativeRegexForm={alternativeRegexForm}
+          <div className="body">
+            <Input generatedRegex={generatedRegex}
+                   setGeneratedRegex={setGeneratedRegex}
+                   alternativeRegexForm={alternativeRegexForm}
                  setAlternativeRegexForm={setAlternativeRegexForm}
                  minimalRegexForm={minimalRegexForm}
                  setMinimalRegexForm={setMinimalRegexForm}
@@ -227,7 +234,7 @@ export default function App() {
           <CodeComponent />
         </div>
       ) : (
-        <div>
+        <div className="body">
           <Drawing setDrawingMode={setDrawingMode}
                    setValidationResult={setValidationResult}
                    sendToJavaBackend={sendToJavaBackend}

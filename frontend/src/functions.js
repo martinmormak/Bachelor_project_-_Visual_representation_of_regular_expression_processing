@@ -3,18 +3,16 @@ import "./functions.css";
 
 const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount }) => {
     useEffect(() => {
+        const functionDisplay = document.getElementById("functionDisplay");
         generateFunctionHTML();
         var functions = document.querySelectorAll('.function-container');
         functions.forEach(function (func, i) {
             func.style.display = i <= functionsCount ? 'block' : 'none';
         });
         addEventListenerToDynamicElement();
-    }, [functionsArray, functionsCount, generateFunctionHTML]);
-
-    var functionDisplay = document.getElementById("functionDisplay");
-    function generateFunctionHTML() {
-        if(functionsArray!=null) {
-            var html = '';
+        function generateFunctionHTML() {
+            if(functionsArray!=null && functionDisplay!=null) {
+                var html = '';
             for (var i = 0; i < functionsArray.length; i++) {
                 var inputString = functionsArray[i];
                 var match = inputString.match(/q<sub>(\d+)<\/sub>,\s*([a-zA-Z0-9])/);
@@ -34,16 +32,79 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
             functionDisplay.innerHTML = html;
         }
     }
+        function addEventListenerToDynamicElement() {
+            // Wait for the DOMContentLoaded event
+            var dynamicElements = document.querySelectorAll('.transition-function-functions a');
+
+            dynamicElements.forEach(function (dynamicElement) {
+                dynamicElement.addEventListener('mouseover', function () {
+                    // Get the full function ID from the hovered function
+                    var fullFunctionId = dynamicElement.id;
+                    //console.log(fullFunctionId)
+
+                    // Split the ID using the '-' character
+                    var parts = fullFunctionId.split('-');
+
+                    // Extract the relevant part (assuming it's always the first part)
+                    var functionId = parts[0];
+
+                    // Form the corresponding result cell ID in the table
+                    var resultCellId = functionId + '-cell';
+                    //console.log(resultCellId)
+
+                    // Find the corresponding result cell in the table
+                    var resultCell = document.getElementById(resultCellId);
+                    //console.log(resultCell)
+
+                    // Add your action here, for example, changing the background color
+                    if (resultCell) {
+                        dynamicElement.style.backgroundColor = '#525B76CC';
+                        dynamicElement.style.color = 'white';
+                        resultCell.style.backgroundColor = '#525B76CC';
+                        resultCell.style.color = 'white';
+                    }
+                });
+
+                dynamicElement.addEventListener('mouseout', function () {
+                    // Get the full function ID from the hovered function
+                    var fullFunctionId = dynamicElement.id;
+                    //console.log(fullFunctionId)
+
+                    // Split the ID using the '-' character
+                    var parts = fullFunctionId.split('-');
+
+                    // Extract the relevant part (assuming it's always the first part)
+                    var functionId = parts[0];
+
+                    // Form the corresponding result cell ID in the table
+                    var resultCellId = functionId + '-cell';
+                    //console.log(resultCellId)
+
+                    // Find the corresponding result cell in the table
+                    var resultCell = document.getElementById(resultCellId);
+                    //console.log(resultCell)
+
+                    // Add your action here, for example, changing the background color
+                    if (resultCell) {
+                        dynamicElement.style.backgroundColor = '';
+                        dynamicElement.style.color = 'black';
+                        resultCell.style.backgroundColor = '';
+                        resultCell.style.color = 'black';
+                    }
+                });
+            });
+        }
+    }, [functionsArray, functionsCount]);
 
     function showAllFunctions() {
         if(functionsArray!=null) {
             setFunctionsCount(functionsArray.length - 1);
-            generateFunctionHTML(); // Regenerate HTML to show up to the selected index
-            var functions = document.querySelectorAll('.function-container');
+            //generateFunctionHTML(); // Regenerate HTML to show up to the selected index
+            /*var functions = document.querySelectorAll('.function-container');
             functions.forEach(function (func, i) {
                 func.style.display = i <= functionsCount ? 'block' : 'none';
             });
-            addEventListenerToDynamicElement()
+            addEventListenerToDynamicElement()*/
         }
     }
 
@@ -52,12 +113,12 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
             if (functionsCount < functionsArray.length - 1) {
                 setFunctionsCount(functionsCount + 1);
             }
-            generateFunctionHTML(); // Regenerate HTML to show up to the selected index
-            var functions = document.querySelectorAll('.function-container');
+            //generateFunctionHTML(); // Regenerate HTML to show up to the selected index
+            /*var functions = document.querySelectorAll('.function-container');
             functions.forEach(function (func, i) {
                 func.style.display = i <= functionsCount ? 'block' : 'none';
             });
-            addEventListenerToDynamicElement()
+            addEventListenerToDynamicElement()*/
         }
     }
 
@@ -66,23 +127,23 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
             if (functionsCount > 0) {
                 setFunctionsCount(functionsCount - 1);
             }
-            generateFunctionHTML(); // Regenerate HTML to show up to the selected index
+            /*//generateFunctionHTML(); // Regenerate HTML to show up to the selected index
             var functions = document.querySelectorAll('.function-container');
             functions.forEach(function (func, i) {
                 func.style.display = i <= functionsCount ? 'block' : 'none';
             });
-            addEventListenerToDynamicElement()
+            addEventListenerToDynamicElement()*/
         }
     }
 
-    generateFunctionHTML();
-    var functions = document.querySelectorAll('.function-container');
+    //generateFunctionHTML();
+    /*var functions = document.querySelectorAll('.function-container');
     functions.forEach(function (func, i) {
         func.style.display = i <= functionsCount ? 'block' : 'none';
     });
-    addEventListenerToDynamicElement()
+    addEventListenerToDynamicElement()*/
 
-    function addEventListenerToDynamicElement() {
+    /*function addEventListenerToDynamicElement() {
         // Wait for the DOMContentLoaded event
         var dynamicElements = document.querySelectorAll('.transition-function-functions a');
 
@@ -143,7 +204,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
                 }
             });
         });
-    }
+    }*/
 
     return (
         <div className="transition-function">

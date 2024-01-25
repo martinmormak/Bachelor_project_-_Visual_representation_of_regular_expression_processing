@@ -95,6 +95,7 @@ const GraphComponent = ({ elements }) => {
         ]}
         cy={(cy) => {
           cyRef.current = cy;
+          cy.fit();
         }}
       />
       <Save cyRef={cyRef} />

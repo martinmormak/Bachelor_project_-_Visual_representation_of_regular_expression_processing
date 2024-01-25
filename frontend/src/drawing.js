@@ -20,6 +20,22 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
 
   const [edges] = useState();
 
+  function getXPosition() {
+    var x = nodes[0].position.x;
+    if (cy != null && cy.nodes != null) {
+      cy.nodes().forEach(function (node) {
+        var position = node.position();
+        if (position.x > x) {
+          x = position.x
+        }
+      });
+    }
+    return x;
+  }
+  function getYPosition() {
+    return nodes[0].position.y;
+  }
+
   const generateRegex = async () => {
     //console.log(cy.json())
     //console.log(cy.json().elements)
@@ -56,6 +72,8 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
   };
 
   const createAlternative = () => {
+    const x = getXPosition();
+    const y = getYPosition();
     cy.add([
       {
         group: "nodes",
@@ -64,7 +82,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
           value: "a",
           flag: "empty",
         },
-        position: { x: 450, y: 350 },
+        position: { x: x+150, y: y },
       },
     ]);
     cy.add([
@@ -75,12 +93,14 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
           value: "a",
           flag: "empty",
         },
-        position: { x: 600, y: 350 },
+        position: { x: x+300, y: y },
       },
     ]);
     setAlternativeNodeID(alternativeNodeID+1)
   }
   const createVolume = () => {
+    const x = getXPosition();
+    const y = getYPosition();
     cy.add([
       {
         group: "nodes",
@@ -89,7 +109,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
           value: "v",
           flag: "empty",
         },
-        position: { x: 450, y: 350 },
+        position: { x: x+150, y: y },
       },
     ]);
     cy.add([
@@ -100,7 +120,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
           value: "v",
           flag: "empty",
         },
-        position: { x: 600, y: 350 },
+        position: { x: x+300, y: y },
       },
     ]);
     cy.add([
@@ -118,6 +138,8 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     setVolumeNodeID(volumeNodeID+1)
   }
   const createTransparency = () => {
+    const x = getXPosition();
+    const y = getYPosition();
     cy.add([
       {
         group: "nodes",
@@ -126,7 +148,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
           value: "t",
           flag: "empty",
         },
-        position: { x: 450, y: 350 },
+        position: { x: x+150, y: y },
       },
     ]);
     cy.add([
@@ -137,7 +159,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
           value: "t",
           flag: "empty",
         },
-        position: { x: 600, y: 350 },
+        position: { x: x+300, y: y },
       },
     ]);
     cy.add([
@@ -399,10 +421,6 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
       newCy.destroy();
     };
   }, [nodes, edges, nodeID]);
-
-  useEffect(() => {
-    //console.log(nodes);
-  }, [nodes]);
 
   return (
     <div>

@@ -9,11 +9,84 @@ input{
     padding: 0.25rem;
 }
 
+.navbar {
+    display: flex;
+    padding: 0.25rem;
+    align-items: center;
+    background-color: #EDEDED;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1.5rem;
+}
+
+ul li {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    color: black;
+    margin: 0 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: all .3s ease;
+}
+
+ul li:hover,
+ul li.active {
+    color: white;
+}
+
+ul li:hover {
+    cursor: context-menu;
+}
+
+li:hover:not(.active) {
+    background-color: #201E50CC;
+}
+
+li.active {
+    background-color: #201E50;
+}
+
+/*ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #EDEDED;
+}
+
+li {
+    float: left;
+    display: inline-block;
+    color: #666;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li:hover {
+    cursor: context-menu;
+}
+
+li:hover:not(.active) {
+    color: white;
+    background-color: #201E50CC;
+}
+
+li.active {
+    color: white;
+    background-color: #201E50;
+}*/
+
 .body button{
     padding: 0.5rem;
     border-radius: 0.75rem;
     background-color: #201E50;
     color: white;
+    margin: 0.1rem;
 }
 
 .transition-function-and-table{

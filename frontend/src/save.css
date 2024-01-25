@@ -6,6 +6,6 @@
 }
 
 .transition-diagram-button button {
-    margin-top: auto;
+    margin: 0.25rem;
     width: 100%;
 }
