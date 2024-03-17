@@ -1,11 +1,9 @@
 package nodes;
 
-import gramatics.Token;
 import graph.Graph;
 import graph.Node;
-import helpClases.NodeWithInt;
+import helpClasses.NodeWithInt;
 
-import javax.swing.*;
 import java.util.LinkedList;
 
 public class RegexNode implements Cloneable {
@@ -61,7 +59,7 @@ public class RegexNode implements Cloneable {
         }
         boolean isSame = true;
         if (firstNode.type == RegexNodeEnum.CHARACTER) {
-            if (!firstNode.value.equals(secondNode.value)||secondNode.type != RegexNodeEnum.CHARACTER) {
+            if (!firstNode.value.equals(secondNode.value) || secondNode.type != RegexNodeEnum.CHARACTER) {
                 isSame = false;
             }
         } else {
@@ -119,11 +117,12 @@ public class RegexNode implements Cloneable {
         }
         return wasChanged;
     }
-    public void setRoot(){
-        this.isRoot=true;
+
+    public void setRoot() {
+        this.isRoot = true;
     }
 
-    public boolean reverseConvert(){
+    public boolean reverseConvert() {
         boolean wasChanged = false;
         boolean result;
         if (this.list != null) {
@@ -139,9 +138,9 @@ public class RegexNode implements Cloneable {
                 if (index - this.list.get(index).list.size() >= 0 || index <= this.list.size()) {
                     RegexNode regexNode = new RegexNode(RegexNodeEnum.TRANSPARENCY, this.list.get(index).list);
                     this.list.set(index, regexNode);
-                    if(this.type!=RegexNodeEnum.ALTERNATIVE) {
+                    if (this.type != RegexNodeEnum.ALTERNATIVE) {
                         this.list.addAll(index, regexNode.list);
-                    }else{
+                    } else {
                         regexNode = new RegexNode(RegexNodeEnum.EMPTY, this.list.get(index).list);
                         this.list.set(index, regexNode);
                     }
@@ -254,14 +253,14 @@ public class RegexNode implements Cloneable {
             } else {
                 string = this.value;
             }
-        }else if (this.type == RegexNodeEnum.TOKEN) {
-            if(!this.value.equals(".")) {
+        } else if (this.type == RegexNodeEnum.TOKEN) {
+            if (!this.value.equals(".")) {
                 if (string != null) {
                     string = string + "." + this.value;
                 } else {
-                    string = "." +this.value;
+                    string = "." + this.value;
                 }
-            }else {
+            } else {
                 if (string != null) {
                     string = string + ".";
                 } else {
@@ -526,15 +525,15 @@ public class RegexNode implements Cloneable {
             } else {
                 string = this.value;
             }
-        }else if (this.type == RegexNodeEnum.TOKEN) {
-            if(!this.value.equals(".")) {
+        } else if (this.type == RegexNodeEnum.TOKEN) {
+            if (!this.value.equals(".")) {
                 if (string != null) {
                     string = string + this.value;
                 } else {
                     string = this.value;
                 }
-            }else {
-                string="";
+            } else {
+                string = "";
             }
         }
         if (this.list != null && this.list.size() >= 1) {
@@ -724,14 +723,14 @@ public class RegexNode implements Cloneable {
             } else {
                 string = this.value;
             }
-        }else if (this.type == RegexNodeEnum.TOKEN) {
-            if(!this.value.equals(".")) {
+        } else if (this.type == RegexNodeEnum.TOKEN) {
+            if (!this.value.equals(".")) {
                 if (string != null) {
                     string = string + "." + this.value;
                 } else {
-                    string = "." +this.value;
+                    string = "." + this.value;
                 }
-            }else {
+            } else {
                 if (string != null) {
                     string = string + ".";
                 } else {
@@ -1328,53 +1327,53 @@ public class RegexNode implements Cloneable {
     }
 
     public void addTokenToTheEnd() {
-        this.list.add(new RegexNode(RegexNodeEnum.TOKEN,"."));
+        this.list.add(new RegexNode(RegexNodeEnum.TOKEN, "."));
     }
 
-    public boolean getFunction(Character character, RegexNode newState){
-        boolean booleanBuffer=isRoot;
-        isRoot=false;
+    public boolean getFunction(Character character, RegexNode newState) {
+        boolean booleanBuffer = isRoot;
+        isRoot = false;
         boolean thisOverflow = false;
         boolean childrenOverflow = false;
         if (this.type == RegexNodeEnum.EMPTY) {
-            boolean bufferChildrenOverflow=false;
-            for(int index = 0;index<this.list.size();index++){
-                if(index<newState.list.size()) {
+            boolean bufferChildrenOverflow = false;
+            for (int index = 0; index < this.list.size(); index++) {
+                if (index < newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
-                    int offset=1;
+                    int offset = 1;
                     while (childrenOverflow) {
-                        bufferChildrenOverflow=false;
-                        if(index + offset < newState.list.size()){
+                        bufferChildrenOverflow = false;
+                        if (index + offset < newState.list.size()) {
                             childrenOverflow = newState.list.get(index + offset).addTokens();
-                        }else {
-                            bufferChildrenOverflow=true;
-                            childrenOverflow =false;//here i need buffer children owerflow and after break;
-                            if(booleanBuffer) {
-                                bufferChildrenOverflow=false;
+                        } else {
+                            bufferChildrenOverflow = true;
+                            childrenOverflow = false;//here i need buffer children owerflow and after break;
+                            if (booleanBuffer) {
+                                bufferChildrenOverflow = false;
                                 newState.addTokenToTheEnd();
-                                isRoot=booleanBuffer;
+                                isRoot = booleanBuffer;
                             }
                             //break;
                         }
                         offset++;
                     }
-                    if(bufferChildrenOverflow){
-                        childrenOverflow=bufferChildrenOverflow;
+                    if (bufferChildrenOverflow) {
+                        childrenOverflow = bufferChildrenOverflow;
                     }
                 }
             }
-            thisOverflow=childrenOverflow;
+            thisOverflow = childrenOverflow;
         } else if (this.type == RegexNodeEnum.CHARACTER) {
             thisOverflow = false;
         } else if (this.type == RegexNodeEnum.CLUSTER) {
-            for(int index = 0;index<this.list.size();index++){
-                if(index<newState.list.size()) {
+            for (int index = 0; index < this.list.size(); index++) {
+                if (index < newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
-                    int offset=1;
+                    int offset = 1;
                     while (childrenOverflow) {
-                        if(index + offset < newState.list.size()){
+                        if (index + offset < newState.list.size()) {
                             childrenOverflow = newState.list.get(index + offset).addTokens();
-                        }else {
+                        } else {
                             /*childrenOverflow =false;
                             newState.addTokenToTheEnd();*/
                             break;
@@ -1383,22 +1382,22 @@ public class RegexNode implements Cloneable {
                     }
                 }
             }
-            thisOverflow=childrenOverflow;
+            thisOverflow = childrenOverflow;
         } else if (this.type == RegexNodeEnum.ALTERNATIVE) {
             childrenOverflow = this.list.get(0).getFunction(character, newState.list.get(0));
             thisOverflow = this.list.get(1).getFunction(character, newState.list.get(1));
-            if(childrenOverflow){
-                thisOverflow=childrenOverflow;
+            if (childrenOverflow) {
+                thisOverflow = childrenOverflow;
             }
         } else if (this.type == RegexNodeEnum.TRANSPARENCY) {
-            for(int index = 0;index<this.list.size();index++){
-                if(index<newState.list.size()) {
+            for (int index = 0; index < this.list.size(); index++) {
+                if (index < newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
-                    int offset=1;
+                    int offset = 1;
                     while (childrenOverflow) {
-                        if(index + offset < newState.list.size()){
+                        if (index + offset < newState.list.size()) {
                             childrenOverflow = newState.list.get(index + offset).addTokens();
-                        }else {
+                        } else {
                             /*childrenOverflow =false;
                             newState.addTokenToTheEnd();*/
                             break;
@@ -1407,41 +1406,41 @@ public class RegexNode implements Cloneable {
                     }
                 }
             }
-            if(childrenOverflow) {
+            if (childrenOverflow) {
                 newState.addTokens();
             }
-            thisOverflow=childrenOverflow;
+            thisOverflow = childrenOverflow;
         } else if (this.type == RegexNodeEnum.REPEAT) {
         } else if (this.type == RegexNodeEnum.VOLUME) {
-            childrenOverflow=false;
-            boolean bufferChildrenOverflow=false;
-            for(int index = 0;index<this.list.size();index++){
-                if(index<newState.list.size()) {
+            childrenOverflow = false;
+            boolean bufferChildrenOverflow = false;
+            for (int index = 0; index < this.list.size(); index++) {
+                if (index < newState.list.size()) {
                     childrenOverflow = this.list.get(index).getFunction(character, newState.list.get(index));
-                    int offset=1;
+                    int offset = 1;
                     while (childrenOverflow) {
-                        if(index + offset < newState.list.size()){
+                        if (index + offset < newState.list.size()) {
                             childrenOverflow = newState.list.get(index + offset).addTokens();
-                            bufferChildrenOverflow=childrenOverflow;
-                        }else {
+                            bufferChildrenOverflow = childrenOverflow;
+                        } else {
                             /*childrenOverflow =false;
                             newState.addTokenToTheEnd();*/
                             break;
                         }
                         offset++;
                     }
-                    if(bufferChildrenOverflow){
-                        childrenOverflow=bufferChildrenOverflow;
+                    if (bufferChildrenOverflow) {
+                        childrenOverflow = bufferChildrenOverflow;
                     }
                 }
             }
             //thisOverflow=true; //[b|a{a}](c|d)a{xy} this have problem i change with next line
-            thisOverflow=childrenOverflow;
+            thisOverflow = childrenOverflow;
         } else if (this.type == RegexNodeEnum.TOKEN) {
-            this.type=RegexNodeEnum.CHARACTER;
-            if(character == this.value.charAt(0)) {
+            this.type = RegexNodeEnum.CHARACTER;
+            if (character == this.value.charAt(0)) {
                 thisOverflow = true;
-            }else {
+            } else {
                 thisOverflow = false;
             }
         }
@@ -1450,24 +1449,24 @@ public class RegexNode implements Cloneable {
 
     @Override
     public String toString() {
-        if(this.list==null&&this.type!=RegexNodeEnum.CHARACTER){
+        if (this.list == null && this.type != RegexNodeEnum.CHARACTER) {
             return null;
         }
         String string = null;
-        if(this.type==RegexNodeEnum.CHARACTER||this.type==RegexNodeEnum.TOKEN){
-            if(string!=null) {
-                string = string+' '+this.type.toString()+' '+this.value;
-            }else {
-                string = this.type.toString()+' '+this.value;
+        if (this.type == RegexNodeEnum.CHARACTER || this.type == RegexNodeEnum.TOKEN) {
+            if (string != null) {
+                string = string + ' ' + this.type.toString() + ' ' + this.value;
+            } else {
+                string = this.type.toString() + ' ' + this.value;
             }
         } else {
-            if(string!=null) {
-                string = string+' '+this.type.toString();
-            }else {
+            if (string != null) {
+                string = string + ' ' + this.type.toString();
+            } else {
                 string = this.type.toString();
             }
         }
-        if(this.list!=null&&this.list.size()>=1) {
+        if (this.list != null && this.list.size() >= 1) {
             //System.out.println(' ' +this.list.size());
             if (string != null) {
                 string = string + '[';

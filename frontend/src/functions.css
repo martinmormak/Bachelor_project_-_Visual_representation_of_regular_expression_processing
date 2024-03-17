@@ -1,11 +1,11 @@
-.transition-function{
+.transition-function {
     display: grid;
     grid-template-columns: 6fr 1fr;
     margin-right: 1rem;
     box-sizing: border-box;
 }
 
-.transition-function-functions{
+.transition-function-functions {
     overflow: auto;
     height: 400px;
     display: grid;
@@ -18,7 +18,7 @@
     padding: 1rem;
 }
 
-.transition-function-functions a{
+.transition-function-functions a {
     margin: 0.25rem 0;
     padding: 0.25rem 0.25rem;
     border-radius: 0.25rem;
@@ -32,7 +32,7 @@
     padding: 0;
 }
 
-.transition-function-buttons{
+.transition-function-buttons {
     display: flex;
     flex-direction: column;
     margin-left: 0.25rem;

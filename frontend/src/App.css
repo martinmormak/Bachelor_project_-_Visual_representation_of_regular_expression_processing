@@ -1,8 +1,8 @@
-body{
+body {
     background-color: white;
 }
 
-input{
+input {
     /*border-color: #FF0000;*/
     border-width: medium;
     outline: none;
@@ -81,7 +81,7 @@ li.active {
     background-color: #201E50;
 }*/
 
-.body button{
+.body button {
     padding: 0.5rem;
     border-radius: 0.75rem;
     background-color: #201E50;
@@ -89,7 +89,7 @@ li.active {
     margin: 0.1rem;
 }
 
-.transition-function-and-table{
+.transition-function-and-table {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
 }

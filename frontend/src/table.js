@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import React, {useEffect} from "react";
 import "./table.css"
 
-const TableComponent = ({ transitionTable, functionsCount }) => {
+const TableComponent = ({transitionTable, functionsCount}) => {
     useEffect(() => {
         // Function to create and update the transition table
         const createTransitionTable = (data) => {
@@ -22,14 +22,14 @@ const TableComponent = ({ transitionTable, functionsCount }) => {
                 // Create header row
                 const headerRow = document.createElement('tr');
                 headerRow.appendChild(document.createElement('td')); // Empty cell
-                console.log(data["q0"].map(item => item.id.slice(-6,-5)))
+                console.log(data["q0"].map(item => item.id.slice(-6, -5)))
 
-                data["q0"].map(item => item.id.slice(-6,-5)).forEach(character => {
-                        const cell = document.createElement('th');
-                        cell.id = character + '-cell';
-                        cell.textContent = character;
-                        headerRow.appendChild(cell);
-                    });
+                data["q0"].map(item => item.id.slice(-6, -5)).forEach(character => {
+                    const cell = document.createElement('th');
+                    cell.id = character + '-cell';
+                    cell.textContent = character;
+                    headerRow.appendChild(cell);
+                });
                 /*Object.keys(data["q0"].map(item => item.id.slice(-6,-5))).forEach(character => {
                     console.log(character)
                     const cell = document.createElement('td');
@@ -39,9 +39,9 @@ const TableComponent = ({ transitionTable, functionsCount }) => {
                 });*/
                 tbody.appendChild(headerRow);
 
-                var unlockedFunctions= 0;
-                var displayedFunctions= 0;
-                var displayedRows=0;
+                var unlockedFunctions = 0;
+                var displayedFunctions = 0;
+                var displayedRows = 0;
 
                 Object.keys(data).forEach(state => {
                     const transition = data[state];

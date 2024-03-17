@@ -18,7 +18,7 @@ public class GraphInput {
     @PostMapping("/validate/")
     public ResponseEntity<String> validateInput(@RequestBody String jsonString) {
         //System.out.println(jsonString);
-        RegexNode regex=null;
+        RegexNode regex = null;
         try {
             ObjectMapper objectMapper = new ObjectMapper();
             JsonNode jsonNode = objectMapper.readTree(jsonString);
@@ -34,7 +34,7 @@ public class GraphInput {
             List<Node> nodes = graph.getNodes();
             List<Edge> edges = graph.getEdges();
 
-            regex=graph.reverseConverting();
+            regex = graph.reverseConverting();
 
             boolean wasChanged = true;
             while (wasChanged) {
@@ -46,9 +46,9 @@ public class GraphInput {
                 }
             }
 
-            System.out.println(regex);
-            System.out.println(regex.normalToString());
-            System.out.println(regex.modifiedToString());
+            //System.out.println(regex);
+            //System.out.println(regex.normalToString());
+            //System.out.println(regex.modifiedToString());
 
             // Print or use nodes and edges as needed
             /*for (Node node : nodes) {
@@ -94,8 +94,8 @@ public class GraphInput {
             for (JsonNode edgeElement : edgesArray) {
                 JsonNode dataNode = edgeElement.get("data");
 
-                String sourceNodeId = dataNode.get("source").asText()+'1';
-                String targetNodeId = dataNode.get("target").asText()+'1';
+                String sourceNodeId = dataNode.get("source").asText() + '1';
+                String targetNodeId = dataNode.get("target").asText() + '1';
 
                 Node sourceNode = graph.getNodeById(sourceNodeId);
                 Node targetNode = graph.getNodeById(targetNodeId);

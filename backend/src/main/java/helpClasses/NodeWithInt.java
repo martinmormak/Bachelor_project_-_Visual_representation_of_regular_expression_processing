@@ -1,4 +1,4 @@
-package helpClases;
+package helpClasses;
 
 import graph.Node;
 
@@ -10,6 +10,7 @@ public class NodeWithInt {
         this.node = node;
         this.coordinateX = coordinateX;
     }
+
     public Node getNode() {
         return node;
     }

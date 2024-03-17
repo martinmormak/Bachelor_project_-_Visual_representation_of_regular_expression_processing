@@ -22,6 +22,7 @@ public class Node {
         this.coordinateY = coordinateY;
         this.flag = flag;
     }
+
     public String getId() {
         return id;
     }
@@ -33,20 +34,22 @@ public class Node {
     public String getFlag() {
         return flag;
     }
+
     public int getCoordinateY() {
         return coordinateY;
     }
-    public void setCoordinates(int coordinateX, int coordinateY){
-        this.coordinateX=coordinateX;
-        this.coordinateY=coordinateY;
+
+    public void setCoordinates(int coordinateX, int coordinateY) {
+        this.coordinateX = coordinateX;
+        this.coordinateY = coordinateY;
     }
 
     @Override
     public String toString() {
-        return  "\n\t{\n\t\t\"data\": { \"id\": \""+this.id+"\", \"value\": \""+this.value+"\", \"flag\": \""+this.flag+"\"},\n\t\t\"position\": { \"x\": "+this.coordinateX+", \"y\": "+this.coordinateY+"},\n\t},";
+        return "\n\t{\n\t\t\"data\": { \"id\": \"" + this.id + "\", \"value\": \"" + this.value + "\", \"flag\": \"" + this.flag + "\"},\n\t\t\"position\": { \"x\": " + this.coordinateX + ", \"y\": " + this.coordinateY + "},\n\t},";
     }
 
     public String toJSON() {
-        return  "{ \"data\": { \"id\": \""+this.id+"\", \"value\": \""+this.value+"\", \"flag\": \""+this.flag+"\"}, \"position\": { \"x\": "+this.coordinateX+", \"y\": "+this.coordinateY+"}},\n";
+        return "{ \"data\": { \"id\": \"" + this.id + "\", \"value\": \"" + this.value + "\", \"flag\": \"" + this.flag + "\"}, \"position\": { \"x\": " + this.coordinateX + ", \"y\": " + this.coordinateY + "}},\n";
     }
 }

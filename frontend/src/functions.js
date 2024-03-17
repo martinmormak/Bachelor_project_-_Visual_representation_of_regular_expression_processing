@@ -1,7 +1,7 @@
-import React, { useEffect } from "react";
+import React, {useEffect} from "react";
 import "./functions.css";
 
-const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount }) => {
+const FunctionsComponent = ({functionsArray, functionsCount, setFunctionsCount}) => {
     useEffect(() => {
         const functionDisplay = document.getElementById("functionDisplay");
         generateFunctionHTML();
@@ -10,28 +10,32 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
             func.style.display = i <= functionsCount ? 'block' : 'none';
         });
         addEventListenerToDynamicElement();
+
         function generateFunctionHTML() {
-            if(functionsArray!=null && functionDisplay!=null) {
+            if (functionsArray != null && functionDisplay != null) {
                 var html = '';
-            for (var i = 0; i < functionsArray.length; i++) {
-                var inputString = functionsArray[i];
-                var match = inputString.match(/q<sub>(\d+)<\/sub>,\s*([a-zA-Z0-9])/);
-                if (match) {
-                    var number = match[1];
-                    var letter = match[2];
-                    html += '<div class="function-container" id="q' + number + '-function">';
-                    html += '<a class="function" id="q' + number + letter + '-function">' + functionsArray[i] + '</a>';
-                    html += '</div>';
-                } else {
-                    //console.log(inputString);
-                    html += '<div class="function-container" id="q0-function">';
-                    html += '<a class="function" id="q0-function">' + functionsArray[i] + '</a>';
-                    html += '</div>';
+                for (var i = 0; i < functionsArray.length; i++) {
+                    var inputString = functionsArray[i];
+                    var match = inputString.match(/q<sub>(\d+)<\/sub>,\s*([a-zA-Z0-9])/);
+                    if (match) {
+                        var number = match[1];
+                        var letter = match[2];
+                        html += '<div class="function-container" id="q' + number + '-function">';
+                        html += '<a class="function" id="q' + number + letter + '-function">' + functionsArray[i] + '</a>';
+                        html += '</div>';
+                    } else {
+                        //console.log(inputString);
+                        html += '<div class="function-container" id="q0-function">';
+                        html += '<a class="function" id="q0-function">' + functionsArray[i] + '</a>';
+                        html += '</div>';
+                    }
                 }
+                functionDisplay.innerHTML = html;
+            } else if (functionDisplay != null) {
+                functionDisplay.innerHTML = null;
             }
-            functionDisplay.innerHTML = html;
         }
-    }
+
         function addEventListenerToDynamicElement() {
             // Wait for the DOMContentLoaded event
             var dynamicElements = document.querySelectorAll('.transition-function-functions a');
@@ -97,7 +101,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
     }, [functionsArray, functionsCount]);
 
     function showAllFunctions() {
-        if(functionsArray!=null) {
+        if (functionsArray != null) {
             setFunctionsCount(functionsArray.length - 1);
             //generateFunctionHTML(); // Regenerate HTML to show up to the selected index
             /*var functions = document.querySelectorAll('.function-container');
@@ -109,7 +113,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
     }
 
     function showNextFunction() {
-        if(functionsArray!=null) {
+        if (functionsArray != null) {
             if (functionsCount < functionsArray.length - 1) {
                 setFunctionsCount(functionsCount + 1);
             }
@@ -123,7 +127,7 @@ const FunctionsComponent = ({ functionsArray, functionsCount, setFunctionsCount 
     }
 
     function showPreviousFunction() {
-        if(functionsArray!=null) {
+        if (functionsArray != null) {
             if (functionsCount > 0) {
                 setFunctionsCount(functionsCount - 1);
             }

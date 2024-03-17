@@ -13,8 +13,8 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
   const [transparencyNodeID,setTransparencyNodeID] = useState(1);
   const [nodes] = useState([
     {
-      data: { id: "start", value: "s", flag: "empty" },
-      position: { x: 0, y: 0 },
+      data: {id: "start", value: "s", flag: "empty"},
+      position: {x: 0, y: 0},
     },
   ]);
 
@@ -41,7 +41,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     //console.log(cy.json().elements)
     try {
       const response = await fetch(
-        `http://localhost:8080/api/graph/validate/`,
+        URL+`/api/graph/validate/`,
         {
           method: "POST",
           headers: {

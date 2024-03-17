@@ -1,11 +1,10 @@
 package server.webservice;
 
-import cFileControllers.FileHandler;
 import gramatics.ModifiedRegexParser;
 import gramatics.NormalRegexParser;
 import graph.Graph;
 import graph.Node;
-import helpClases.NodeWithInt;
+import helpClasses.NodeWithInt;
 import nodes.RegexNode;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpHeaders;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import transitionFunction.TransitionTable;
 
 import java.io.File;
+import fileControllers.FileHandler;
 import java.io.StringReader;
 
 
@@ -40,9 +40,11 @@ public class RegexInput {
                 regexNode = modifiedRegexParser.input();
                 annotationType = "modified";
             }catch (Exception e2){
+                regexNode=null;
                 annotationType = null;
                 return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
             }catch (Error e2){
+                regexNode=null;
                 annotationType = null;
                 return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
             }
@@ -51,13 +53,16 @@ public class RegexInput {
                 regexNode = modifiedRegexParser.input();
                 annotationType = "modified";
             }catch (Exception e2){
+                regexNode=null;
                 annotationType = null;
                 return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
             }catch (Error e2){
+                regexNode=null;
                 annotationType = null;
                 return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
             }
-        }if(regexNode!=null) {
+        }
+        if(regexNode!=null) {
             int coordinateX = 50;
             int coordinateY = 50;
             Graph graph = new Graph();
@@ -83,12 +88,22 @@ public class RegexInput {
 
     @GetMapping("/graph")
     public String getGraph() {
-        if(regexNode!=null){
+        RegexNode clonedRegexNode = regexNode.clone();
+        if(clonedRegexNode!=null){
+            boolean wasChanged = true;
+            while (wasChanged) {
+                wasChanged = clonedRegexNode.minimize();
+                if (wasChanged) {
+                    clonedRegexNode.convert();
+                } else {
+                    wasChanged = clonedRegexNode.convert();
+                }
+            }
             int coordinateX = 50;
             int coordinateY = 50;
             Graph graph = new Graph();
             Node start = graph.addNode("start", coordinateX, coordinateY,"empty");
-            NodeWithInt previousNode = regexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
+            NodeWithInt previousNode = clonedRegexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
             //System.out.println(graph.toJSON());
@@ -156,13 +171,12 @@ public class RegexInput {
         return null;
     }
 
-    @GetMapping("/code")
+    @GetMapping("/c-code")
     public ResponseEntity<FileSystemResource> getCCode(){
         if(regexNode!=null){
             TransitionTable transitionTable=new TransitionTable(regexNode);
-            String generatedCCode = transitionTable.tableToCFile();
-            String fileName = "/path/to/your/generated/code/generated_code.c";
-            FileHandler.writeToFile(fileName, generatedCCode);
+            String fileName = System.getProperty("user.dir")+"/code/c/generated_code.c";
+            transitionTable.tableToCFile(fileName);
 
             File file = new File(fileName);
 
@@ -175,6 +189,55 @@ public class RegexInput {
                     .contentLength(file.length())
                     .contentType(MediaType.parseMediaType("application/octet-stream"))
                     .body(new FileSystemResource(file));
+        }
+        return null;
+    }
+
+    @GetMapping("/py-code")
+    public ResponseEntity<FileSystemResource> getPythonCode(){
+        if(regexNode!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNode);
+            String fileName = System.getProperty("user.dir")+"/code/python/generated_code.py";
+            transitionTable.tableToPythonFile(fileName);
+
+            File file = new File(fileName);
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + file.getName());
+
+            return ResponseEntity
+                    .ok()
+                    .headers(headers)
+                    .contentLength(file.length())
+                    .contentType(MediaType.parseMediaType("application/octet-stream"))
+                    .body(new FileSystemResource(file));
+        }
+        return null;
+    }
+
+    @GetMapping("/java-package")
+    public ResponseEntity<FileSystemResource> getJavaPackage() {
+        if (regexNode != null) {
+
+            TransitionTable transitionTable=new TransitionTable(regexNode);
+            String directory = System.getProperty("user.dir")+"/code/java/";
+            transitionTable.tableToJavaFile(directory);
+
+            // Zip the generated files
+            String zipFileName = "/path/to/your/generated/code/generated_package.zip";
+            FileHandler.zipDirectory(directory, zipFileName);
+
+            File zipFile = new File(zipFileName);
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + zipFile.getName());
+
+            return ResponseEntity
+                    .ok()
+                    .headers(headers)
+                    .contentLength(zipFile.length())
+                    .contentType(MediaType.parseMediaType("application/zip"))
+                    .body(new FileSystemResource(zipFile));
         }
         return null;
     }

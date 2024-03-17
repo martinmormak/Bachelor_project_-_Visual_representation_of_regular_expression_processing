@@ -4,7 +4,7 @@ table {
     border-collapse: collapse;
 }
 
-th,td {
+th, td {
     border: 1px solid black;
 }
 
@@ -12,7 +12,7 @@ td {
     text-align: center;
 }
 
-.transition-table{
+.transition-table {
     overflow: auto;
     height: 400px;
     border-radius: 1rem;
