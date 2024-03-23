@@ -37,7 +37,6 @@ public class Graph {
 
     public Node addNode(String identifier, Character value, int coordinateX, int coordinateY, String flag) {
         boolean found = false;
-        //String baseId = identifier.replaceAll("\\d", ""); // Extract the base identifier without the number part
         int max = 0;
 
         for (Node node : nodes) {
@@ -70,7 +69,6 @@ public class Graph {
 
     public Node addNode(String identifier, int coordinateX, int coordinateY, String flag) {
         boolean found = false;
-        //String baseId = identifier.replaceAll("\\d", ""); // Extract the base identifier without the number part
         int max = 0;
 
         for (Node node : nodes) {
@@ -299,13 +297,6 @@ public class Graph {
                     }
                     this.edges.remove(oldEdge);
                     oldEdge = actualEdge;
-                    /*for(Edge edge: this.edges){
-                        if(edge.getTarget().getId().equals(continueNode.getId())){
-                            actualEdge=edge;
-                            break;
-                        }
-                    }
-                    this.edges.remove(actualEdge);*/
                     for (Edge edge : this.edges) {
                         if (edge.getSource().getId().equals(continueNode.getId())) {
                             actualEdge = edge;
@@ -337,13 +328,6 @@ public class Graph {
                     } else {
                         node.addToList(new RegexNode(RegexNodeEnum.VOLUME, this.toRegexNode(actualEdge).getList()));
                     }
-                    /*for(Edge edge: this.edges){
-                        if(edge.getTarget().getId().equals(continueNode.getId())){
-                            actualEdge=edge;
-                            break;
-                        }
-                    }
-                    this.edges.remove(actualEdge);*/
                     for (Edge edge : this.edges) {
                         if (edge.getSource().getId().equals(continueNode.getId())) {
                             actualEdge = edge;
@@ -377,13 +361,6 @@ public class Graph {
                     } else {
                         node.addToList(new RegexNode(RegexNodeEnum.TRANSPARENCY, this.toRegexNode(actualEdge).getList()));
                     }
-                    /*for(Edge edge: this.edges){
-                        if(edge.getTarget().getId().equals(continueNode.getId())){
-                            actualEdge=edge;
-                            break;
-                        }
-                    }
-                    this.edges.remove(actualEdge);*/
                     for (Edge edge : this.edges) {
                         if (edge.getSource().getId().equals(continueNode.getId())) {
                             actualEdge = edge;
@@ -397,7 +374,6 @@ public class Graph {
     }
 
     public String toJSON() {
-        //String string="export const elements = [";
         String string = "[";
         for (Node node : this.nodes) {
             string = string + node.toJSON();
@@ -412,7 +388,6 @@ public class Graph {
     @Override
     public String toString() {
         String string = "export const elements = [";
-        //String string="[";
         for (Node node : this.nodes) {
             string = string + node.toString();
         }

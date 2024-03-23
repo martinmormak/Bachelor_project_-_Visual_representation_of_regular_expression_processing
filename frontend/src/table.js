@@ -59,7 +59,7 @@ const TableComponent = ({transitionTable, functionsCount}) => {
                                 cell.id = item.id;
                                 if (item.value !== "⊥") {
                                     cell.innerHTML = 'q<sub>' + item.value.slice(1) + '</sub>';
-                                    if (displayedRows < item.value.slice(1)) {
+                                    if (unlockedFunctions < item.value.slice(1)) {
                                         unlockedFunctions = unlockedFunctions + 1;
                                     }
                                 } else {

@@ -207,7 +207,7 @@ public class RegexNode implements Cloneable {
                     } else {
                         break;
                     }
-                } else if (this.list != null && this.list.size() >= 1 && this.list.get(index).list != null && this.list.get(index).list.size() >= 1 && this.list.get(index).list.getFirst().list != null && this.list.get(index).list.getFirst().list.size() >= 1) {//&& this.list.get(index).list.getFirst().list.getFirst().list != null && this.list.get(index).list.getFirst().list.getFirst().list.size() >= 1) {
+                } else if (this.list != null && this.list.size() >= 1 && this.list.get(index).list != null && this.list.get(index).list.size() >= 1 && this.list.get(index).list.getFirst().list != null && this.list.get(index).list.getFirst().list.size() >= 1) {
                     if ((this.list.get(index).getType() == RegexNodeEnum.TRANSPARENCY || this.list.get(index).getType() == RegexNodeEnum.REPEAT || this.list.get(index).getType() == RegexNodeEnum.VOLUME) && this.list.get(index).list.getFirst().getType() == RegexNodeEnum.CLUSTER) {
                         if (this.list.get(index).list.size() == 1) {
                             /*LinkedList<RegexNode> l = this.list.get(index).list;
@@ -1060,7 +1060,6 @@ public class RegexNode implements Cloneable {
                 coordinateX = coordinateX - 50;
             }
 
-            //Node alternativeEndNode=graph.addNode("alternativeEnd",coordinateX,coordinateY,"empty");
             alternativeEndNode.setCoordinates(coordinateX, coordinateY);
             coordinateX = coordinateX + 50;
 
@@ -1086,61 +1085,18 @@ public class RegexNode implements Cloneable {
             previousNode = new NodeWithInt(transparencyStartNode, coordinateX);
             if (revert) {
                 for (RegexNode listNode : this.list) {
-                    /*if (listNode.getType() == RegexNodeEnum.CHARACTER) {
-                        Node actualNode = graph.addNode(listNode.getValue(), coordinateX, coordinateY + 50);
-                        coordinateX = coordinateX + 50;
-                        if (revert) {
-                            if (listNode == this.list.get(this.list.size() - 1)) {
-                                graph.addEdge(previousNode.getNode(), actualNode);
-                            } else {
-                                graph.addEdge(previousNode.getNode(), actualNode);
-                            }
-                        } else {
-                            if (listNode == this.list.get(this.list.size() - 1)) {
-                                graph.addEdge(actualNode, previousNode.getNode());
-                            } else {
-                                graph.addEdge(actualNode, previousNode.getNode());
-                            }
-                        }
-                        previousNode = new NodeWithInt(actualNode, coordinateX);
-                    } else {
-                        previousNode = listNode.createGraph(graph, previousNode, coordinateY + 50, !revert);
-                        coordinateX = previousNode.getCoordinateX();
-                    }*/
                     previousNode = listNode.createGraph(graph, previousNode, coordinateY + 50, !revert);
                     coordinateX = previousNode.getCoordinateX();
                 }
             } else {
                 for (int i = this.list.size() - 1; i >= 0; i--) {
                     RegexNode listNode = this.list.get(i);
-                    /*if (listNode.getType() == RegexNodeEnum.CHARACTER) {
-                        Node actualNode = graph.addNode(listNode.getValue(), coordinateX, coordinateY + 50);
-                        coordinateX = coordinateX + 50;
-                        if (revert) {
-                            if (i == this.list.size() - 1) {
-                                graph.addEdge(previousNode.getNode(), actualNode);
-                            } else {
-                                graph.addEdge(previousNode.getNode(), actualNode);
-                            }
-                        } else {
-                            if (i == this.list.size() - 1) {
-                                graph.addEdge(actualNode, previousNode.getNode());
-                            } else {
-                                graph.addEdge(actualNode, previousNode.getNode());
-                            }
-                        }
-                        previousNode = new NodeWithInt(actualNode, coordinateX);
-                    } else {
-                        previousNode = listNode.createGraph(graph, previousNode, coordinateY + 50, !revert);
-                        coordinateX = previousNode.getCoordinateX();
-                    }*/
                     previousNode = listNode.createGraph(graph, previousNode, coordinateY + 50, !revert);
                     coordinateX = previousNode.getCoordinateX();
                 }
             }
 
             coordinateX = coordinateX - 25;
-            //Node transparencyEndNode=graph.addNode("transparencyEnd",coordinateX,coordinateY,"empty");
             transparencyEndNode.setCoordinates(coordinateX, coordinateY);
             coordinateX = coordinateX + 50;
             if (revert) {
@@ -1347,13 +1303,12 @@ public class RegexNode implements Cloneable {
                             childrenOverflow = newState.list.get(index + offset).addTokens();
                         } else {
                             bufferChildrenOverflow = true;
-                            childrenOverflow = false;//here i need buffer children owerflow and after break;
+                            childrenOverflow = false;
                             if (booleanBuffer) {
                                 bufferChildrenOverflow = false;
                                 newState.addTokenToTheEnd();
                                 isRoot = booleanBuffer;
                             }
-                            //break;
                         }
                         offset++;
                     }
@@ -1434,7 +1389,7 @@ public class RegexNode implements Cloneable {
                     }
                 }
             }
-            //thisOverflow=true; //[b|a{a}](c|d)a{xy} this have problem i change with next line
+
             thisOverflow = childrenOverflow;
         } else if (this.type == RegexNodeEnum.TOKEN) {
             this.type = RegexNodeEnum.CHARACTER;
@@ -1467,7 +1422,6 @@ public class RegexNode implements Cloneable {
             }
         }
         if (this.list != null && this.list.size() >= 1) {
-            //System.out.println(' ' +this.list.size());
             if (string != null) {
                 string = string + '[';
             } else {

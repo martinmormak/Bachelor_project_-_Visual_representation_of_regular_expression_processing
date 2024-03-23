@@ -70,18 +70,6 @@ public class RegexInput {
             NodeWithInt previousNode = regexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
-
-            /*String graphString = graph.toString();
-            String filePath = "C:/Users/marti/Desktop/elements.js";
-
-            try {
-                BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
-                writer.write(graphString);
-                writer.close();
-                System.out.println("Text has been written to the file.");
-            } catch (IOException e) {
-                System.out.println("An error occurred while writing to the file: " + e.getMessage());
-            }*/
         }
         return new ResponseEntity<>("Input is valid", HttpStatus.OK);
     }
@@ -106,7 +94,6 @@ public class RegexInput {
             NodeWithInt previousNode = clonedRegexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
-            //System.out.println(graph.toJSON());
             return graph.toJSON();
         }
         return null;
@@ -224,7 +211,7 @@ public class RegexInput {
             transitionTable.tableToJavaFile(directory);
 
             // Zip the generated files
-            String zipFileName = "/path/to/your/generated/code/generated_package.zip";
+            String zipFileName = System.getProperty("user.dir")+"/code/generated_package.zip";
             FileHandler.zipDirectory(directory, zipFileName);
 
             File zipFile = new File(zipFileName);

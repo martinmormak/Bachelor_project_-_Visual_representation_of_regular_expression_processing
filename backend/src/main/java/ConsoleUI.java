@@ -68,38 +68,13 @@ public class ConsoleUI {
             System.out.println(transitionTable);
             System.out.println(transitionTable.functionsToJSON());
 
-            /*String currentPath = System.getProperty("user.dir");
-
-            System.out.println("Current working directory: " + currentPath);*/
             String fileName = System.getProperty("user.dir") + "/code/c/generated_code.c";
             String generatedCCode = transitionTable.tableToCFile(fileName);
             fileName = System.getProperty("user.dir") + "/code/python/generated_code.py";
             String generatedPythonCode = transitionTable.tableToPythonFile(fileName);
             String directory = System.getProperty("user.dir") + "/code/java/";
             String generatedJavaCode = transitionTable.tableToJavaFile(directory);
-            //FileHandler.writeToFile(fileName, generatedCCode);
-            //System.out.println(transitionTable.tableToJSON());
-            //System.out.println(graphString);
-            //System.out.println(graph.reverseConverting());
 
-
-            /*String filePath = "C:/Users/marti/Desktop/my-app/src/elements.js";
-
-            try {
-                BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
-                writer.write(graphString);
-                writer.close();
-                System.out.println("Text has been written to the file.");
-            } catch (IOException e) {
-                System.out.println("An error occurred while writing to the file: " + e.getMessage());
-            }*/
-            /*Graph graph=new Graph();
-            Node sourceNode = graph.addNode("a");
-            Node targetNode = graph.addNode("a");
-            graph.addEdge(sourceNode,targetNode);
-            graph.addEdge(sourceNode,targetNode);
-            graph.addEdge(targetNode,sourceNode);
-            System.out.println(graph.toString());*/
         }
     }
 }

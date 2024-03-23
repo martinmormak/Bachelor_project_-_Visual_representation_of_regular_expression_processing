@@ -17,7 +17,6 @@ import java.util.List;
 public class GraphInput {
     @PostMapping("/validate/")
     public ResponseEntity<String> validateInput(@RequestBody String jsonString) {
-        //System.out.println(jsonString);
         RegexNode regex = null;
         try {
             ObjectMapper objectMapper = new ObjectMapper();
@@ -45,25 +44,6 @@ public class GraphInput {
                     wasChanged = regex.convert();
                 }
             }
-
-            //System.out.println(regex);
-            //System.out.println(regex.normalToString());
-            //System.out.println(regex.modifiedToString());
-
-            // Print or use nodes and edges as needed
-            /*for (Node node : nodes) {
-                System.out.println("Node ID: " + node.getId());
-                // ... access other properties specific to nodes
-            }
-
-            for (Edge edge : edges) {
-                System.out.println("Edge ID: " + edge.getId());
-                // ... access other properties specific to edges
-            }98
-
-            // Convert graph to JSON string
-            String graphJsonString = graph.toJSON();
-            /*System.out.println(graphJsonString);*/
         } catch (Exception e) {
             e.printStackTrace();
         }

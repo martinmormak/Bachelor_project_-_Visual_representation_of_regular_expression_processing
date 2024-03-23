@@ -101,7 +101,7 @@ const getRandomInt = (max) => {
 };
 
 const RandomRegexGenerator = () => {
-    const randomRegexLength = getRandomInt(25) + 1;
+    const randomRegexLength = getRandomInt(20) + 10;
     const type = getRandomInt(2);
     //console.log("Generated length:", randomRegexLength);
     //console.log("Generated type:", type);
