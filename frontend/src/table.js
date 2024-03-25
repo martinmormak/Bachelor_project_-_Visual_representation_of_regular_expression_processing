@@ -54,7 +54,7 @@ const TableComponent = ({transitionTable, functionsCount}) => {
 
                         transition.forEach(item => {
                             const cell = document.createElement('td');
-                            const character = item.id.slice(2, -5); // Extract character from id
+                            //const character = item.id.slice(2, -5); // Extract character from id
                             if (displayedFunctions < functionsCount) {
                                 cell.id = item.id;
                                 if (item.value !== "⊥") {

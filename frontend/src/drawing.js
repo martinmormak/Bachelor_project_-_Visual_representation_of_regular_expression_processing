@@ -41,7 +41,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     //console.log(cy.json().elements)
     try {
       const response = await fetch(
-        URL+`/api/graph/validate/`,
+        `http://localhost:8080/api/graph/validate/`,
         {
           method: "POST",
           headers: {
