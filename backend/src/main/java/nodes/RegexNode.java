@@ -234,6 +234,10 @@ public class RegexNode implements Cloneable {
                     } else {
                         break;
                     }
+                } else if((this.list!=null && this.type!=RegexNodeEnum.ALTERNATIVE && this.list.get(index).type==RegexNodeEnum.CLUSTER) || (this.list!=null &&this.type==RegexNodeEnum.ALTERNATIVE && this.list.get(index).type==RegexNodeEnum.CLUSTER && this.list.get(index).list.size()==1)){
+                    RegexNode node = this.list.get(index);
+                    this.list.remove(index);
+                    this.list.addAll(index, node.list);
                 } else {
                     break;
                 }
