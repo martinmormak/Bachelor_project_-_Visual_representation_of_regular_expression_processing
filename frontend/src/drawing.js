@@ -4,7 +4,21 @@ import edgehandles from "cytoscape-edgehandles";
 
 cytoscape.use(edgehandles);
 
-const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAlternativeForm,getMinimalForm,getFromJavaBackend,setGeneratedRegex,getTransitionFunctions,getTransitionTable}) => {
+const Drawing = ({
+                   URL,
+                   setDrawingMode,
+                   setValidationResult,
+                   sendRegexToJavaBackend,
+                   getAlternativeForm,
+                   getMinimalForm,
+                   getFromJavaBackend,
+                   setGeneratedRegex,
+                   getTransitionFunctions,
+                   getTransitionTable,
+                   drawingInfoPage,
+                   setDrawingInfoPage
+                 }) => {
+
   const cyRef = useRef();
   const [cy,setCy] = useState(null);
   const [nodeID] = useState(1);
@@ -41,14 +55,14 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
     //console.log(cy.json().elements)
     try {
       const response = await fetch(
-        `http://localhost:8080/api/graph/validate/`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(cy.json().elements),
-        }
+          URL+`/api/graph/validate/`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(cy.json().elements),
+          }
       );
 
       if (response.ok) {
@@ -57,7 +71,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
         setDrawingMode(false)
         setValidationResult(true);
         setGeneratedRegex(data)
-        sendToJavaBackend(data)
+        sendRegexToJavaBackend(data)
         /*getAlternativeForm();
         getMinimalForm();
         getFromJavaBackend();
@@ -335,7 +349,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
 
         while (label !== null && label.length !== 1 && label.length !== 0) {
           label = prompt(
-            "Please enter either 0 or 1 characters.\nEnter label for the new node:"
+              "Please enter either 0 or 1 characters.\nEnter label for the new node:"
           );
 
           if (label === null) {
@@ -361,18 +375,7 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
               position,
             },
           ]);
-        }/* else if (label !== null) {
-          newCy.add([
-            {
-              group: "nodes",
-              data: {
-                id: currentNodeId,
-                flag: "empty",
-              },
-              position,
-            },
-          ]);
-        }*/
+        }
       }
     });
 
@@ -403,18 +406,26 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
       } catch (error) {}
     });
 
+
+    document.getElementById("draw-on").style.display = "inline";
+    document.getElementById("draw-off").style.display = "none";
+
     var eh = newCy.edgehandles();
 
     document
-      .querySelector("#draw-on")
-      .addEventListener("click", function () {
-        eh.enableDrawMode();
-      });
+        .querySelector("#draw-on")
+        .addEventListener("click", function () {
+          eh.enableDrawMode();
+          document.getElementById("draw-on").style.display = "none";
+          document.getElementById("draw-off").style.display = "inline";
+        });
     document
-      .querySelector("#draw-off")
-      .addEventListener("click", function () {
-        eh.disableDrawMode();
-      });
+        .querySelector("#draw-off")
+        .addEventListener("click", function () {
+          eh.disableDrawMode();
+          document.getElementById("draw-on").style.display = "inline";
+          document.getElementById("draw-off").style.display = "none";
+        });
 
     setCy(newCy)
     return () => {
@@ -423,17 +434,17 @@ const Drawing = ({setDrawingMode,setValidationResult,sendToJavaBackend,getAltern
   }, [nodes, edges, nodeID]);
 
   return (
-    <div>
       <div>
-        <button id="draw-on">Draw mode on</button>
-        <button id="draw-off">Draw mode off</button>
-        <button  onClick={generateRegex}>Convert graph to regex</button>
-        <button  onClick={createAlternative}>Crate alternative</button>
-        <button  onClick={createVolume}>Crate volume</button>
-        <button  onClick={createTransparency}>Crate transparency</button>
+        <div>
+          <button id="draw-on">Draw mode on</button>
+          <button id="draw-off">Draw mode off</button>
+          <button onClick={generateRegex}>Convert graph to regex</button>
+          <button onClick={createAlternative}>Crate alternative</button>
+          <button onClick={createVolume}>Crate volume</button>
+          <button onClick={createTransparency}>Crate transparency</button>
+        </div>
+        <div ref={cyRef} style={{height: "90vh", width: "90vw", backgroundColor: "#f0f0f0"}}></div>
       </div>
-      <div ref={cyRef} style={{ height: "90vh", width: "90vw", backgroundColor: "#f0f0f0" }}></div>
-    </div>
   );
 };
 

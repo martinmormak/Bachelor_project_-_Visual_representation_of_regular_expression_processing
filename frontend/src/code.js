@@ -1,10 +1,17 @@
 import React from 'react';
 import {URL} from "./App";
 
-class FileDownloadButton extends React.Component {
-    downloadCFile = async () => {
+const FileDownloadButton = ({
+                     generatedRegex
+                 }) => {
+    const downloadCFile = async () => {
         try {
-            const response = await fetch(URL + '/api/input/c-code');
+            const response = await fetch(URL + `/api/input/c-code/${encodeURIComponent(generatedRegex)}`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
             const blob = await response.blob();
 
             // Create a Blob URL for the downloaded file
@@ -25,9 +32,14 @@ class FileDownloadButton extends React.Component {
         }
     };
 
-    downloadPythonFile = async () => {
+    const downloadPythonFile = async () => {
         try {
-            const response = await fetch(URL + '/api/input/py-code');
+            const response = await fetch(URL + `/api/input/py-code/${encodeURIComponent(generatedRegex)}`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
             const blob = await response.blob();
 
             // Create a Blob URL for the downloaded file
@@ -48,9 +60,14 @@ class FileDownloadButton extends React.Component {
         }
     };
 
-    downloadJavaPackage = async () => {
+    const downloadJavaPackage = async () => {
         try {
-            const response = await fetch(URL + '/api/input/java-package');
+            const response = await fetch(URL + `/api/input/java-package/${encodeURIComponent(generatedRegex)}`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
             const blob = await response.blob();
 
             // Create a Blob URL for the downloaded file
@@ -71,15 +88,14 @@ class FileDownloadButton extends React.Component {
         }
     };
 
-    render() {
-        return (
-            <div>
-                <button onClick={this.downloadCFile}>Download .c File</button>
-                <button onClick={this.downloadPythonFile}>Download .py File</button>
-                <button onClick={this.downloadJavaPackage}>Download .java Files</button>
-            </div>
-        );
-    }
+
+    return (
+        <div>
+            <button onClick={downloadCFile}>Download .c File</button>
+            <button onClick={downloadPythonFile}>Download .py File</button>
+            <button onClick={downloadJavaPackage}>Download .java Files</button>
+        </div>
+    );
 }
 
 export default FileDownloadButton;

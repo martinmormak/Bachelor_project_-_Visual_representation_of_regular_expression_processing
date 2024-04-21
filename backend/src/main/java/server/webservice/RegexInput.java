@@ -5,7 +5,9 @@ import gramatics.NormalRegexParser;
 import graph.Graph;
 import graph.Node;
 import helpClasses.NodeWithInt;
+import helpClasses.RegexNodeWithString;
 import nodes.RegexNode;
+import nodes.RegexNodeGenerator;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -22,8 +24,35 @@ import java.io.StringReader;
 @RestController
 @RequestMapping("/api/input")
 public class RegexInput {
-    private RegexNode regexNode;
-    private String annotationType;
+
+    private RegexNodeWithString createTree (String value){
+        RegexNode regexNode;
+        String annotationType;
+        if(value==null){
+            return null;
+        }
+        NormalRegexParser normalRegexParser = new NormalRegexParser(new StringReader(value));
+        ModifiedRegexParser modifiedRegexParser = new ModifiedRegexParser(new StringReader(value));
+        try {
+            regexNode = normalRegexParser.input();
+            annotationType = "normal";
+        }catch (Exception e1){
+            try {
+                regexNode = modifiedRegexParser.input();
+                annotationType = "modified";
+            }catch (Exception | Error e2){
+                return null;
+            }
+        }catch (Error e1){
+            try {
+                regexNode = modifiedRegexParser.input();
+                annotationType = "modified";
+            }catch (Exception | Error e2){
+                return null;
+            }
+        }
+        return new RegexNodeWithString(regexNode,annotationType);
+    }
 
     @PostMapping("/validate/{value}")
     public ResponseEntity<String> validateInput(@PathVariable String value) {
@@ -32,7 +61,11 @@ public class RegexInput {
         }
         NormalRegexParser normalRegexParser = new NormalRegexParser(new StringReader(value));
         ModifiedRegexParser modifiedRegexParser = new ModifiedRegexParser(new StringReader(value));
-        try {
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
+        }
+        /*try {
             regexNode = normalRegexParser.input();
             annotationType = "normal";
         }catch (Exception e1){
@@ -61,37 +94,66 @@ public class RegexInput {
                 annotationType = null;
                 return new ResponseEntity<>("Input is not valid", HttpStatus.BAD_REQUEST);
             }
-        }
-        if(regexNode!=null) {
+        }*/
+        if(regexNodeWithInt.getRegexNode()!=null) {
             int coordinateX = 50;
             int coordinateY = 50;
             Graph graph = new Graph();
             Node start = graph.addNode("start", coordinateX, coordinateY,"empty");
-            NodeWithInt previousNode = regexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
+            NodeWithInt previousNode = regexNodeWithInt.getRegexNode().createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
         }
         return new ResponseEntity<>("Input is valid", HttpStatus.OK);
     }
 
-    @GetMapping("/graph")
-    public String getGraph() {
-        RegexNode clonedRegexNode = regexNode.clone();
-        if(clonedRegexNode!=null){
+    @GetMapping("/generate/{numCharacters}/{length}/{modified}/{acceptCluster}/{acceptAlternative}/{acceptVolume}/{acceptTransitive}/{acceptRepeat}")
+    public String generateRegex(@PathVariable int numCharacters, @PathVariable int length, @PathVariable boolean modified, @PathVariable boolean acceptCluster, @PathVariable boolean acceptAlternative, @PathVariable boolean acceptVolume, @PathVariable boolean acceptTransitive, @PathVariable boolean acceptRepeat) {
+        if(numCharacters == 0 || length == 0){
+            return null;
+        }
+        RegexNodeGenerator regexNodeGenerator = new RegexNodeGenerator();
+        RegexNode regexNode=regexNodeGenerator.generateRandomRegex(numCharacters, length, acceptCluster, acceptAlternative, acceptVolume, acceptTransitive, acceptRepeat);
+        if(regexNode!=null){
             boolean wasChanged = true;
             while (wasChanged) {
-                wasChanged = clonedRegexNode.minimize();
+                wasChanged = regexNode.minimize();
                 if (wasChanged) {
-                    clonedRegexNode.convert();
+                    regexNode.convert();
                 } else {
-                    wasChanged = clonedRegexNode.convert();
+                    wasChanged = regexNode.convert();
+                }
+            }
+            if(modified){
+                return regexNode.modifiedToString();
+            }else {
+                return regexNode.normalToString();
+            }
+        }
+        return null;
+    }
+
+    @GetMapping("/graph/{value}")
+    public String getGraph(@PathVariable String value) {
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if(regexNodeWithInt.getRegexNode()!=null){
+            boolean wasChanged = true;
+            while (wasChanged) {
+                wasChanged = regexNodeWithInt.getRegexNode().minimize();
+                if (wasChanged) {
+                    regexNodeWithInt.getRegexNode().convert();
+                } else {
+                    wasChanged = regexNodeWithInt.getRegexNode().convert();
                 }
             }
             int coordinateX = 50;
             int coordinateY = 50;
             Graph graph = new Graph();
             Node start = graph.addNode("start", coordinateX, coordinateY,"empty");
-            NodeWithInt previousNode = clonedRegexNode.createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
+            NodeWithInt previousNode = regexNodeWithInt.getRegexNode().createGraph(graph, new NodeWithInt(start, coordinateX + 50), coordinateY, false);
             Node end = graph.addNode("end", previousNode.getCoordinateX(), coordinateY,"empty");
             graph.addEdge(previousNode.getNode(), end);
             return graph.toJSON();
@@ -99,27 +161,34 @@ public class RegexInput {
         return null;
     }
 
-    @GetMapping("/alternative")
-    public String getAlternativeForm() {
-        RegexNode clonedRegexNode = regexNode.clone();
-        if(clonedRegexNode!=null){
+    @GetMapping("/alternative/{value}")
+    public String getAlternativeForm(@PathVariable String value) {
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if(regexNodeWithInt.getRegexNode()!=null){
             boolean wasChanged = true;
             while (wasChanged) {
-                wasChanged = clonedRegexNode.convert();
+                wasChanged = regexNodeWithInt.getRegexNode().convert();
             }
-            if(this.annotationType.equals("normal")){
-                return clonedRegexNode.modifiedToString();
-            } else if (this.annotationType.equals("modified")) {
-                return clonedRegexNode.normalToString();
+            if(regexNodeWithInt.getAnnotation().equals("normal")){
+                return regexNodeWithInt.getRegexNode().modifiedToString();
+            } else if (regexNodeWithInt.getAnnotation().equals("modified")) {
+                return regexNodeWithInt.getRegexNode().normalToString();
             }
             return null;
         }
         return null;
     }
 
-    @GetMapping("/minimal")
-    public String getMinimalForm() {
-        RegexNode clonedRegexNode = regexNode.clone();
+    @GetMapping("/minimal/{value}")
+    public String getMinimalForm(@PathVariable String value) {
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        RegexNode clonedRegexNode = regexNodeWithInt.getRegexNode().clone();
         if(clonedRegexNode!=null){
             boolean wasChanged = true;
             while (wasChanged) {
@@ -130,9 +199,9 @@ public class RegexInput {
                     wasChanged = clonedRegexNode.convert();
                 }
             }
-            if(this.annotationType.equals("normal") && !regexNode.normalToString().equals(clonedRegexNode.normalToString())){
+            if(regexNodeWithInt.getAnnotation().equals("normal") && !regexNodeWithInt.getRegexNode().normalToString().equals(clonedRegexNode.normalToString())){
                 return clonedRegexNode.normalToString();
-            } else if (this.annotationType.equals("modified") && !regexNode.modifiedToString().equals(clonedRegexNode.modifiedToString())) {
+            } else if (regexNodeWithInt.getAnnotation().equals("modified") && !regexNodeWithInt.getRegexNode().modifiedToString().equals(clonedRegexNode.modifiedToString())) {
                 return clonedRegexNode.modifiedToString();
             }
             return null;
@@ -140,28 +209,40 @@ public class RegexInput {
         return null;
     }
 
-    @GetMapping("/functions")
-    public String getFunctions(){
-        if(regexNode!=null){
-            TransitionTable transitionTable=new TransitionTable(regexNode);
+    @GetMapping("/functions/{value}")
+    public String getFunctions(@PathVariable String value){
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if(regexNodeWithInt.getRegexNode()!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNodeWithInt.getRegexNode());
             return transitionTable.functionsToJSON();
         }
         return null;
     }
 
-    @GetMapping("/table")
-    public String getTable(){
-        if(regexNode!=null){
-            TransitionTable transitionTable=new TransitionTable(regexNode);
+    @GetMapping("/table/{value}")
+    public String getTable(@PathVariable String value){
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if(regexNodeWithInt.getRegexNode()!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNodeWithInt.getRegexNode());
             return transitionTable.tableToJSON();
         }
         return null;
     }
 
-    @GetMapping("/c-code")
-    public ResponseEntity<FileSystemResource> getCCode(){
-        if(regexNode!=null){
-            TransitionTable transitionTable=new TransitionTable(regexNode);
+    @GetMapping("/c-code/{value}")
+    public ResponseEntity<FileSystemResource> getCCode(@PathVariable String value){
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if(regexNodeWithInt.getRegexNode()!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNodeWithInt.getRegexNode());
             String fileName = System.getProperty("user.dir")+"/code/c/generated_code.c";
             transitionTable.tableToCFile(fileName);
 
@@ -180,10 +261,14 @@ public class RegexInput {
         return null;
     }
 
-    @GetMapping("/py-code")
-    public ResponseEntity<FileSystemResource> getPythonCode(){
-        if(regexNode!=null){
-            TransitionTable transitionTable=new TransitionTable(regexNode);
+    @GetMapping("/py-code/{value}")
+    public ResponseEntity<FileSystemResource> getPythonCode(@PathVariable String value){
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if(regexNodeWithInt.getRegexNode()!=null){
+            TransitionTable transitionTable=new TransitionTable(regexNodeWithInt.getRegexNode());
             String fileName = System.getProperty("user.dir")+"/code/python/generated_code.py";
             transitionTable.tableToPythonFile(fileName);
 
@@ -202,11 +287,15 @@ public class RegexInput {
         return null;
     }
 
-    @GetMapping("/java-package")
-    public ResponseEntity<FileSystemResource> getJavaPackage() {
-        if (regexNode != null) {
+    @GetMapping("/java-package/{value}")
+    public ResponseEntity<FileSystemResource> getJavaPackage(@PathVariable String value) {
+        RegexNodeWithString regexNodeWithInt = createTree(value);
+        if(regexNodeWithInt==null){
+            return null;
+        }
+        if (regexNodeWithInt.getRegexNode() != null) {
 
-            TransitionTable transitionTable=new TransitionTable(regexNode);
+            TransitionTable transitionTable=new TransitionTable(regexNodeWithInt.getRegexNode());
             String directory = System.getProperty("user.dir")+"/code/java/";
             transitionTable.tableToJavaFile(directory);
 

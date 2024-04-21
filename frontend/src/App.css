@@ -94,3 +94,66 @@ li.active {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
 }
+
+.info-field {
+    width: 100%;
+    height: 80%;
+    border-radius: 1rem;
+    background-color: #EDEDED;
+}
+
+.notations{
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: 800;
+    color: #000000;
+    font-size: 35px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+
+table {
+    width: 100%;
+    height: 100%;
+}
+
+.info-table th, .info-table td {
+    border: 0;
+}
+
+.info-table th{
+    width: 20%;
+    height: auto;
+
+    font-weight: 600;
+    color: #000000;
+    font-size: 30px;
+    letter-spacing: 0;
+    line-height: normal;
+
+}
+
+.info-table td{
+    width: 20%;
+
+    font-weight: 400;
+    color: #000000;
+    font-size: 30px;
+    letter-spacing: 0;
+    line-height: normal;
+
+    text-align: center;
+}
+
+.info-table tr{
+    height: 80px;
+}
+
+.info-table td:nth-child(2) {
+    width: 80%;
+}

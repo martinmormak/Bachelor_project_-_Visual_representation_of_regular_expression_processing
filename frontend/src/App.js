@@ -5,9 +5,10 @@ import GraphComponent from "./graph";
 import FunctionsComponent from "./functions";
 import TableComponent from "./table";
 import CodeComponent from "./code";
+import InfoComponent from "./info";
 import Drawing from "./drawing";
 
-export const URL = 'http://localhost:8080';
+export const URL = window.location.origin.split(':8080')[0]+':8083';
 
 export default function App() {
     const [drawingMode, setDrawingMode] = useState(false);
@@ -21,8 +22,9 @@ export default function App() {
     const [functionsCount, setFunctionsCount] = useState(0)
     const [transitionTable, setTransitionTable] = useState(null);
     const [validationResult, setValidationResult] = useState(null);
+    const [drawingInfoPage, setDrawingInfoPage] = useState(false);
 
-    const sendToJavaBackend = async (value) => {
+    const sendRegexToJavaBackend = async (value) => {
         try {
             const response = await fetch(
                 URL + `/api/input/validate/${encodeURIComponent(value)}`,
@@ -39,11 +41,11 @@ export default function App() {
                 //const data = await response.text();
                 //console.log("Response from Java backend:", data);
                 setValidationResult(true);
-                await getAlternativeForm();
-                await getMinimalForm();
-                await getFromJavaBackend();
-                await getTransitionFunctions();
-                await getTransitionTable();
+                await getAlternativeForm(value);
+                await getMinimalForm(value);
+                await getGraph(value);
+                await getTransitionFunctions(value);
+                await getTransitionTable(value);
             } else {
                 throw new Error("Network response was not ok.");
             }
@@ -53,10 +55,35 @@ export default function App() {
         }
     };
 
-    const getAlternativeForm = async () => {
+    const generateRegex = async (numCharacters, length, modified, acceptCluster, acceptAlternative, acceptVolume, acceptTransitive, acceptRepeat) => {
         try {
             const response = await fetch(
-                URL + `/api/input/alternative`,
+                URL + `/api/input/generate/${encodeURIComponent(numCharacters)}/${encodeURIComponent(length)}/${encodeURIComponent(modified)}/${encodeURIComponent(acceptCluster)}/${encodeURIComponent(acceptAlternative)}/${encodeURIComponent(acceptVolume)}/${encodeURIComponent(acceptTransitive)}/${encodeURIComponent(acceptRepeat)}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                }
+            );
+
+            if (response.ok) {
+                const generatedRegex = await response.text();
+                //console.log("Alternative form", alternativeRegexForm);
+                setGeneratedRegex(generatedRegex);
+                sendRegexToJavaBackend(generatedRegex);
+            } else {
+                throw new Error("Network response was not ok.");
+            }
+        } catch (error) {
+            console.error("There was a problem with the fetch operation:", error);
+        }
+    };
+
+    const getAlternativeForm = async (value) => {
+        try {
+            const response = await fetch(
+                URL + `/api/input/alternative/${encodeURIComponent(value)}`,
                 {
                     method: "GET",
                     headers: {
@@ -77,9 +104,9 @@ export default function App() {
         }
     };
 
-    const getMinimalForm = async () => {
+    const getMinimalForm = async (value) => {
         try {
-            const response = await fetch(URL + `/api/input/minimal`, {
+            const response = await fetch(URL + `/api/input/minimal/${encodeURIComponent(value)}`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
@@ -98,9 +125,9 @@ export default function App() {
         }
     };
 
-    const getTransitionFunctions = async () => {
+    const getTransitionFunctions = async (value) => {
         try {
-            const response = await fetch(URL + `/api/input/functions`, {
+            const response = await fetch(URL + `/api/input/functions/${encodeURIComponent(value)}`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
@@ -129,9 +156,9 @@ export default function App() {
         }
     };
 
-    const getTransitionTable = async () => {
+    const getTransitionTable = async (value) => {
         try {
-            const response = await fetch(URL + `/api/input/table`, {
+            const response = await fetch(URL + `/api/input/table/${encodeURIComponent(value)}`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
@@ -174,9 +201,9 @@ export default function App() {
         }
     };
 
-    const getFromJavaBackend = async () => {
+    const getGraph = async (value) => {
         try {
-            const response = await fetch(URL + `/api/input/graph`, {
+            const response = await fetch(URL + `/api/input/graph/${encodeURIComponent(value)}`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
@@ -195,17 +222,22 @@ export default function App() {
         }
     };
 
+    function openDrawingMode(){
+        setDrawingMode(true);
+        setDrawingInfoPage(true);
+    }
+
     return (
         <div className="App">
             <div className="navbar">
                 {drawingMode !== true ? (
                     <ul className="taskbar">
                         <li onClick={() => setDrawingMode(false)} className="active">Start Page</li>
-                        <li onClick={() => setDrawingMode(true)}>Drawing Page</li>
+                        <li onClick={openDrawingMode}>Drawing Page</li>
                     </ul>
                 ) : (
                     <ul className="taskbar">
-                        <li onClick={() => setDrawingMode(false)}>Start Page</li>
+                    <li onClick={() => setDrawingMode(false)}>Start Page</li>
                         <li onClick={() => setDrawingMode(true)} className="active">Drawing Page</li>
                     </ul>
                 )}
@@ -225,27 +257,84 @@ export default function App() {
                            setFunctionsArray={setFunctionsArray}
                            setFunctionsCount={setFunctionsCount}
                            setTransitionTable={setTransitionTable}
-                           sendToJavaBackend={sendToJavaBackend}/>
-                    <GraphComponent elements={elements}/>
-                    <div className="transition-function-and-table">
-                        <FunctionsComponent functionsArray={functionsArray}
-                                            functionsCount={functionsCount}
-                                            setFunctionsCount={setFunctionsCount}/>
-                        <TableComponent transitionTable={transitionTable}
-                                        functionsCount={functionsCount}/>
-                    </div>
-                    <CodeComponent/>
+                           sendRegexToJavaBackend={sendRegexToJavaBackend}
+                           generateRegex={generateRegex}/>
+
+                    {alternativeRegexForm !== null ? (
+                        alternativeRegexForm !== "" ? (
+                            <div>
+                                <GraphComponent elements={elements}/>
+                                <div className="transition-function-and-table">
+                                    <FunctionsComponent functionsArray={functionsArray}
+                                                        functionsCount={functionsCount}
+                                                        setFunctionsCount={setFunctionsCount}/>
+                                    <TableComponent transitionTable={transitionTable}
+                                                    functionsCount={functionsCount}/>
+                                </div>
+                                <CodeComponent generatedRegex={generatedRegex}/>
+                            </div>
+                        ) : (
+                            <InfoComponent/>
+                        )
+                    ) : (
+                        <InfoComponent/>
+                    )}
                 </div>
             ) : (
-                <div className="body">
-                    <Drawing setDrawingMode={setDrawingMode}
-                             setValidationResult={setValidationResult}
-                             sendToJavaBackend={sendToJavaBackend}
-                             getAlternativeForm={getAlternativeForm}
-                             getMinimalForm={getMinimalForm}
-                             getFromJavaBackend={getFromJavaBackend}
-                             setGeneratedRegex={setGeneratedRegex}/>
-                </div>
+                drawingInfoPage !== true ? (
+                    <div className="body">
+                        <Drawing URL={URL}
+                                 setDrawingMode={setDrawingMode}
+                                 setValidationResult={setValidationResult}
+                                 sendRegexToJavaBackend={sendRegexToJavaBackend}
+                                 getAlternativeForm={getAlternativeForm}
+                                 getMinimalForm={getMinimalForm}
+                                 getGraph={getGraph}
+                                 setGeneratedRegex={setGeneratedRegex}
+                                 drawingInfoPage={drawingInfoPage}
+                                 setDrawingInfoPage={setDrawingInfoPage}
+                        />
+                    </div>
+                ) : (
+                    <div className="body">
+                        <div>
+                            <button onClick={() => setDrawingInfoPage(false)}>Close info page</button>
+                        </div>
+                        <div className="info-field">
+                            <div className="notations">Building instructions</div>
+                            <div className="info-table">
+                                <table className="info-build">
+                                    <tr>
+                                        <td className="number">1.</td>
+                                        <td className="text">To create a node left mouse button tap the canvas</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td className="number">2.</td>
+                                        <td className="text">To create edges first turn on draw mode</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td className="number">3.</td>
+                                        <td className="text">To connect nodes drag from source state to target</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td className="number">4.</td>
+                                        <td className="text">To create alternative, transition or volume click on their button</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td className="number">5.</td>
+                                        <td className="text">To change diagram back to the regex click on Convert graph
+                                            to regex button
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                )
             )}
         </div>
     );

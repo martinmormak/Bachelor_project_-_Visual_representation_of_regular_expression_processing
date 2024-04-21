@@ -111,7 +111,12 @@ public class TransitionTable {
     }
 
     public String tableToCFile(String fileName) {
-        String string = "#include <stdio.h>\n#include <string.h>\n\nint state;\nint end;";
+        String string = "#include <stdio.h>\n#include <string.h>\n\n// Define constants for states\n";
+        for (int index = 0; index < listOfStates.size(); index++) {
+            string = string +
+                    "#define Q" + index + " " + index + "\n";
+        }
+        string = string + "\n#define ERROR_STATE -1\n\nint state;\nint end;";
         for (int index = 0; index < listOfStates.size(); index++) {
             boolean isFirst = true;
             string = string + "\n\nvoid q" + index + " (char c){\n\t";
@@ -121,19 +126,19 @@ public class TransitionTable {
                     isFirst = false;
                     string = string +
                             "if(c=='" + listOfCharacters.get(idx) + "'){\n" +
-                            "\t\tstate=" + stateIndex + ";\n" +
+                            "\t\tstate=Q" + stateIndex + ";\n" +
                             "\t}else ";
                 }
                 idx++;
             }
             if (isFirst) {
                 string = string +
-                        "state=-1;\n" +
+                        "state=ERROR_STATE;\n" +
                         "}";
             } else {
                 string = string +
                         "{\n" +
-                        "\t\tstate=-1;\n" +
+                        "\t\tstate=ERROR_STATE;\n" +
                         "\t}\n" +
                         "}";
             }
@@ -141,14 +146,14 @@ public class TransitionTable {
         //add parser
         string = string +
                 "\n\nint parser(char s[]){\n" +
-                "\tstate=0;\n" +
+                "\tstate=Q0;\n" +
                 "\tend=-1;\n" +
                 "\tfor(size_t i=0;i<strlen(s);i++){\n" +
                 "\t\tchar c=s[i];\n" +
                 "\t\tswitch(state){\n";
         for (int index = 0; index < listOfStates.size(); index++) {
             string = string +
-                    "\t\t\tcase " + index + ":{\n";
+                    "\t\t\tcase Q" + index + ":{\n";
             if (listOfStates.get(index).functionToString().charAt(listOfStates.get(index).functionToString().length() - 1) == '.') {
                 string = string +
                         "\t\t\t\tend=i;\n";
@@ -159,7 +164,7 @@ public class TransitionTable {
                     "\t\t\t}\n";
         }
         string = string +
-                "\t\t\tcase -1:{\n" +
+                "\t\t\tcase ERROR_STATE:{\n" +
                 "\t\t\t\treturn end;\n" +
                 "\t\t\t}\n" +
                 "\t\t\tdefault:{\n" +
@@ -179,7 +184,7 @@ public class TransitionTable {
                 "\t\tstrcpy(substring, &inputString[i]);\n" +
                 "\t\tint idx=parser(substring);\n" +
                 "\t\tif(idx!=-1){\n" +
-                "\t\t\tprintf(\"Next parsed string [%lld;%lld]: \",i+1,i+idx);\n" +
+                "\t\t\tprintf(\"Next parsed string [%ld;%ld]: \",i+1,i+idx);\n" +
                 "\t\t\tfor(int x=0;x<idx;x++){\n" +
                 "\t\t\t\tprintf(\"%c\",substring[x]);\n" +
                 "\t\t\t}\n" +
@@ -189,7 +194,7 @@ public class TransitionTable {
                 "\t\t}else{\n" +
                 "\t\t\ti=i+1;\n" +
                 "\t\t}\n" +
-                "\t\tstate=0;\n" +
+                "\t\tstate=Q0;\n" +
                 "\t}\n" +
                 "\treturn countParsedString;\n" +
                 "}";
@@ -215,6 +220,11 @@ public class TransitionTable {
     public String tableToPythonFile(String fileName) {
         String string = "";
         for (int index = 0; index < listOfStates.size(); index++) {
+            string = string +
+                    "Q" + index + " = "+ index + "\n";
+        }
+        string = string + "ERROR_STATE = -1\n\n";
+        for (int index = 0; index < listOfStates.size(); index++) {
             boolean isFirst = true;
             string = string + "def q" + index + " (c):\n\tglobal state;\n\t";
             int idx = 0;
@@ -223,31 +233,31 @@ public class TransitionTable {
                     isFirst = false;
                     string = string +
                             "if c=='" + listOfCharacters.get(idx) + "':\n" +
-                            "\t\tstate=" + stateIndex + ";\n" +
+                            "\t\tstate=Q" + stateIndex + ";\n" +
                             "\tel";
                 }
                 idx++;
             }
             if (isFirst) {
                 string = string +
-                        "state=-1;\n\n";
+                        "state=ERROR_STATE;\n\n";
             } else {
                 string = string +
                         "se:\n" +
-                        "\t\tstate=-1;\n\n";
+                        "\t\tstate=ERROR_STATE;\n\n";
             }
         }
         //add parser
         string = string +
                 "def parser(s):\n" +
                 "\tglobal state;\n" +
-                "\tstate=0;\n" +
+                "\tstate=Q0;\n" +
                 "\tend=-1;\n" +
                 "\tfor i in range(len(s)):\n" +
                 "\t\tc=s[i];\n\t\t";
         for (int index = 0; index < listOfStates.size(); index++) {
             string = string +
-                    "if state==" + index + ":\n";
+                    "if state==Q" + index + ":\n";
             if (listOfStates.get(index).functionToString().charAt(listOfStates.get(index).functionToString().length() - 1) == '.') {
                 string = string +
                         "\t\t\tend=i;\n";
@@ -274,7 +284,7 @@ public class TransitionTable {
                 "\t\t\ti=i+idx;\n" +
                 "\t\telse:\n" +
                 "\t\t\ti=i+1;\n" +
-                "\t\tstate=0;\n" +
+                "\t\tstate=Q0;\n" +
                 "\treturn countParsedString;\n\n";
         //add main
         string = string +
@@ -329,7 +339,14 @@ public class TransitionTable {
         //add parser
         string = "public class Parser {\n" +
                 "\tprivate int state;\n" +
-                "\tprivate int end;\n\n" +
+                "\tprivate int end;\n\n";
+
+        for (int index = 0; index < listOfStates.size(); index++) {
+            string = string +
+                    "private static final int Q" + index + " = " + index + ";\n";
+        }
+        string = string +
+                "\tprivate static final int ERROR_STATE = -1;" +
                 "\tpublic void setState(int state) {\n" +
                 "\t\tthis.state = state;\n" +
                 "\t}\n\n" +
@@ -337,7 +354,7 @@ public class TransitionTable {
                 "\t\tthis.end = end;\n" +
                 "\t}\n\n" +
                 "\tpublic int parse(String s){\n" +
-                "\t\tsetState(0);\n" +
+                "\t\tsetState(Q0);\n" +
                 "\t\tsetEnd(-1);\n" +
                 "\t\tState stateClass = null;\n\n" +
                 "\t\tfor(int i=0;i<s.length();i++){\n" +
@@ -346,7 +363,7 @@ public class TransitionTable {
                 "\t\t\t\t";
         for (int index = 0; index < listOfStates.size(); index++) {
             string = string +
-                    "case " + index + ":{\n";
+                    "case Q" + index + ":{\n";
             if (listOfStates.get(index).functionToString().charAt(listOfStates.get(index).functionToString().length() - 1) == '.') {
                 string = string +
                         "\t\t\t\t\tsetEnd(i);\n";
@@ -357,7 +374,7 @@ public class TransitionTable {
                     "\t\t\t\t}\n                ";
         }
         string = string +
-                "case -1:{\n" +
+                "case ERROR_STATE:{\n" +
                 "\t\t\t\t\treturn end;\n" +
                 "\t\t\t\t}\n\t\t\t\t" +
                 "default:{\n" +

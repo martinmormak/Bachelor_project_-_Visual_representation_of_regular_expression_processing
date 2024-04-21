@@ -1,6 +1,5 @@
 import React from "react";
 import "./input.css";
-import generateRandomRegex from "./generator";
 
 const Input = ({
                    generatedRegex,
@@ -15,18 +14,9 @@ const Input = ({
                    setFunctionsArray,
                    setFunctionsCount,
                    setTransitionTable,
-                   sendToJavaBackend
+                   sendRegexToJavaBackend,
+                   generateRegex
                }) => {
-    /*const [generatedRegex, setGeneratedRegex] = useState("");
-    const [alternativeRegexForm, setAlternativeRegexForm] = useState("");
-    const [minimalRegexForm, setMinimalRegexForm] = useState(null);
-    const [validationResult, setValidationResult] = useState(null);*/
-
-    const generateRegex = () => {
-        const newGeneratedRegex = generateRandomRegex();
-        setGeneratedRegex(newGeneratedRegex);
-        sendToJavaBackend(newGeneratedRegex);
-    };
 
     const handleInputChange = (event) => {
         setGeneratedRegex(event.target.value);
@@ -35,8 +25,17 @@ const Input = ({
             setAlternativeRegexForm(null);
             setMinimalRegexForm(null);
         } else {
-            sendToJavaBackend(event.target.value);
+            sendRegexToJavaBackend(event.target.value);
         }
+    };
+
+    const getRandomInt = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    };
+
+    const genRegex = () => {
+        const length = getRandomInt(10,15);
+        generateRegex(getRandomInt(length,62),length,false,true,true,true,true,true);
     };
 
     const clearRegex = () => {
@@ -49,80 +48,6 @@ const Input = ({
         setFunctionsCount(0);
         setTransitionTable(null);
     };
-
-    /*const sendToJavaBackend = async (value) => {
-      try {
-        const response = await fetch(
-          URL+`/api/input/validate/${encodeURIComponent(value)}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ input: value }),
-          }
-        );
-
-        if (response.ok) {
-          const data = await response.text();
-          console.log("Response from Java backend:", data);
-          setValidationResult(true);
-          getAlternativeForm();
-          getMinimalForm();
-          getFromJavaBackend();
-        } else {
-          throw new Error("Network response was not ok.");
-        }
-      } catch (error) {
-        console.error("There was a problem with the fetch operation:", error);
-        setValidationResult(false);
-      }
-    };
-
-    const getAlternativeForm = async (value) => {
-      try {
-        const response = await fetch(
-          URL+`/api/input/alternative`,
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (response.ok) {
-          const alternativeRegexForm = await response.text();
-          console.log("Alternative form", alternativeRegexForm);
-          setAlternativeRegexForm(alternativeRegexForm);
-        } else {
-          throw new Error("Network response was not ok.");
-        }
-      } catch (error) {
-        console.error("There was a problem with the fetch operation:", error);
-      }
-    };
-
-    const getMinimalForm = async (value) => {
-      try {
-        const response = await fetch(URL+`/api/input/minimal`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-
-        if (response.ok) {
-          const minimalRegexForm = await response.text();
-          console.log("Minimal form", minimalRegexForm, ".");
-          setMinimalRegexForm(minimalRegexForm);
-        } else {
-          throw new Error("Network response was not ok.");
-        }
-      } catch (error) {
-        console.error("There was a problem with the fetch operation:", error);
-      }
-    };*/
 
     const inputStyle = {
         borderColor:
@@ -148,7 +73,7 @@ const Input = ({
                 ></input>
             </div>
             <div className="regex-input-buttons">
-                <button onClick={generateRegex}>Generate Example Regex</button>
+                <button onClick={genRegex}>Generate Example Regex</button>
                 <button onClick={clearRegex}>Clear Input</button>
             </div>
             <div className="regex-informative-text">

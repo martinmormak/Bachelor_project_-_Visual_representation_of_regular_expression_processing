@@ -4,6 +4,7 @@ import graph.Graph;
 import graph.Node;
 import helpClasses.NodeWithInt;
 import nodes.RegexNode;
+import nodes.RegexNodeGenerator;
 import transitionFunction.TransitionTable;
 
 import java.io.StringReader;
@@ -74,6 +75,20 @@ public class ConsoleUI {
             String generatedPythonCode = transitionTable.tableToPythonFile(fileName);
             String directory = System.getProperty("user.dir") + "/code/java/";
             String generatedJavaCode = transitionTable.tableToJavaFile(directory);
+            RegexNodeGenerator regexNodeGenerator = new RegexNodeGenerator();
+            node=regexNodeGenerator.generateRandomRegex(62,10,true,true,true,true,true);
+            wasChanged = true;
+            while (wasChanged) {
+                wasChanged = node.minimize();
+                if (wasChanged) {
+                    node.convert();
+                } else {
+                    wasChanged = node.convert();
+                }
+            }
+            System.out.println(node);
+            System.out.println(node.normalToString());
+            System.out.println(node.modifiedToString());
 
         }
     }
