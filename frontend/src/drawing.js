@@ -204,246 +204,293 @@ const Drawing = ({
   }
 
   useEffect(() => {
-    const newCy = cytoscape({
-      container: cyRef.current,
-      style: [
-        {
-          selector: "node",
-          style: {
-            label: "data(value)",
-            "text-halign": "center",
-            "text-valign": "center",
-            "background-color": "#f0f0f0",
-            "border-width": 2,
-            "border-color": "#000000",
-          },
-        },
-        {
-          selector: "node[flag='empty']",
-          style: {
-            width: 3,
-            height: 3,
-            label: "data(id)",
-            "text-valign": "top",
-            "border-width": 0,
-            "background-color": "#000000",
-          },
-        },
-        {
-          selector: "node[id='start']",
-          style: {
-            label: "data(id)",
-            "text-valign": "top",
-          },
-        },
-        {
-          selector: "edge",
-          style: {
-            width: 3,
-            label: "data(value)",
-            "line-color": "#000000",
-            "target-arrow-color": "#000000",
-            "target-distance-from-node": 15,
-            "target-arrow-shape": "triangle",
-            "curve-style": "taxi",
-
-            //failed "S" shape settings
-            "target-endpoint": [0, 0],
-            "source-endpoint": [0, 0],
-            // "curve-style": "unbundled-bezier",
-            "control-point-distances": [-0, -80],
-            "control-point-weights": [0.1, 0.1],
-          },
-        },
-        {
-          selector: "edge[flag='normal']",
-          style: {},
-        },
-        {
-          selector: "edge[flag='sourceEmpty']",
-          style: {
-            "source-distance-from-node": 0,
-          },
-        },
-        {
-          selector: "edge[flag='targetEmpty']",
-          style: {
-            "target-distance-from-node": 0,
-          },
-        },
-        {
-          selector: "edge[flag='targetEmptyWithoutArrow']",
-          style: {
-            "target-arrow-shape": "none",
-            "target-distance-from-node": 0,
-          },
-        },
-        {
-          selector: "edge[flag='bothEmptyWithoutArrow']",
-          style: {
-            "target-arrow-shape": "none",
-            "target-distance-from-node": 0,
-            "source-distance-from-node": 0,
-          },
-        },
-        {
-          selector: "edge[flag='bothEmpty']",
-          style: {
-            "target-distance-from-node": 0,
-            "source-distance-from-node": 0,
-          },
-        },
-      ],
-      elements: { nodes, edges },
-      //layout: layoutConfig
-    });
-
-    newCy.on("ehcomplete", (event, sourceNode, targetNode, addedEdge) => {
-      /*
-       * When a new link is created, create a new node, add a label, and update the edges list
-       */
-      /*const newEdges = newCy.edges().map((edge) => edge.data());
-      setEdges(newEdges);*/
-
-      const source = sourceNode.data().id;
-      const target = targetNode.data().id;
-      //console.log(source);
-      //console.log(target);
-      //console.log(event);
-      //console.log(sourceNode);
-      //console.log(targetNode);
-      //console.log(addedEdge);
-
-      if (targetNode.data().id === "start") {
-        newCy.remove(addedEdge);
-      }
-
-      if (targetNode.data().flag === "empty") {
-        newCy.remove(addedEdge);
-
-        newCy.add([
+    if(drawingInfoPage!==true) {
+      const newCy = cytoscape({
+        container: cyRef.current,
+        style: [
           {
-            group: "edges",
-            data: {
-              id: source + target,
-              flag: "targetEmpty",
-              source: source,
-              target: target,
+            selector: "node",
+            style: {
+              label: "data(value)",
+              "text-halign": "center",
+              "text-valign": "center",
+              "background-color": "#f0f0f0",
+              "border-width": 2,
+              "border-color": "#000000",
             },
           },
-        ]);
-      }
-    });
+          {
+            selector: "node[flag='empty']",
+            style: {
+              width: 3,
+              height: 3,
+              label: "data(id)",
+              "text-valign": "top",
+              "border-width": 0,
+              "background-color": "#000000",
+            },
+          },
+          {
+            selector: "node[id='start']",
+            style: {
+              label: "data(id)",
+              "text-valign": "top",
+            },
+          },
+          {
+            selector: "edge",
+            style: {
+              width: 3,
+              label: "data(value)",
+              "line-color": "#000000",
+              "target-arrow-color": "#000000",
+              "target-distance-from-node": 15,
+              "target-arrow-shape": "triangle",
+              "curve-style": "taxi",
 
-    let nodeid = 1;
+              //failed "S" shape settings
+              "target-endpoint": [0, 0],
+              "source-endpoint": [0, 0],
+              // "curve-style": "unbundled-bezier",
+              "control-point-distances": [-0, -80],
+              "control-point-weights": [0.1, 0.1],
+            },
+          },
+          {
+            selector: "edge[flag='normal']",
+            style: {},
+          },
+          {
+            selector: "edge[flag='sourceEmpty']",
+            style: {
+              "source-distance-from-node": 0,
+            },
+          },
+          {
+            selector: "edge[flag='targetEmpty']",
+            style: {
+              "target-distance-from-node": 0,
+            },
+          },
+          {
+            selector: "edge[flag='targetEmptyWithoutArrow']",
+            style: {
+              "target-arrow-shape": "none",
+              "target-distance-from-node": 0,
+            },
+          },
+          {
+            selector: "edge[flag='bothEmptyWithoutArrow']",
+            style: {
+              "target-arrow-shape": "none",
+              "target-distance-from-node": 0,
+              "source-distance-from-node": 0,
+            },
+          },
+          {
+            selector: "edge[flag='bothEmpty']",
+            style: {
+              "target-distance-from-node": 0,
+              "source-distance-from-node": 0,
+            },
+          },
+        ],
+        elements: {nodes, edges},
+        //layout: layoutConfig
+      });
 
-    // Handle left click to add a new node
-    newCy.on("tap", (event) => {
-      if (event.target === newCy) {
-        const currentNodeId = nodeid++;
-        const position = event.position;
+      newCy.on("ehcomplete", (event, sourceNode, targetNode, addedEdge) => {
+        /*
+         * When a new link is created, create a new node, add a label, and update the edges list
+         */
+        /*const newEdges = newCy.edges().map((edge) => edge.data());
+        setEdges(newEdges);*/
 
-        //console.log(nodeID);
+        const source = sourceNode.data().id;
+        const target = targetNode.data().id;
+        //console.log(source);
+        //console.log(target);
+        //console.log(event);
+        //console.log(sourceNode);
+        //console.log(targetNode);
+        //console.log(addedEdge);
 
-        let label = prompt("Enter label for the new node:");
-
-        while (label !== null && label.length !== 1 && label.length !== 0) {
-          label = prompt(
-              "Please enter either 0 or 1 characters.\nEnter label for the new node:"
-          );
-
-          if (label === null) {
-            // Handle Cancel button or closing the prompt
-            break;
-          }
-
-          if (label.length !== 1 && label.length !== 0) {
-            alert("Please enter either 0 or 1 characters.");
-          }
+        if (targetNode.data().id === "start") {
+          newCy.remove(addedEdge);
         }
-        //console.log(label);
 
-        if (label !== null && label.trim() !== "") {
+        if (targetNode.data().flag === "empty") {
+          newCy.remove(addedEdge);
+
           newCy.add([
             {
-              group: "nodes",
+              group: "edges",
               data: {
-                id: currentNodeId,
-                value: label,
-                flag: "terminal",
+                id: source + target,
+                flag: "targetEmpty",
+                source: source,
+                target: target,
               },
-              position,
             },
           ]);
         }
-      }
-    });
+      });
 
-    // Handle right click to remove a node
-    newCy.on("cxttap", (event) => {
-      try {
-        const clickedElement = event.target;
+      let nodeid = 1;
 
-        if (clickedElement.isNode() && clickedElement.data().id !== "start") {
-          const nodeIdToDelete = clickedElement.id();
+      // Handle left click to add a new node
+      newCy.on("tap", (event) => {
+        if (event.target === newCy) {
+          const currentNodeId = nodeid++;
+          const position = event.position;
 
-          // Check if the clicked element is an "alternative" node
-          if (nodeIdToDelete.startsWith("alternative")||nodeIdToDelete.startsWith("volume")||nodeIdToDelete.startsWith("transparency")) {
-            const correspondingNode = findCorrespondingNode(nodeIdToDelete);
-            if (correspondingNode) {
-              newCy.remove(`node#${nodeIdToDelete}`);
-              newCy.remove(`node#${correspondingNode}`);
+          //console.log(nodeID);
+
+          let label = prompt("Enter label for the new node:");
+
+          while (label !== null && label.length !== 1 && label.length !== 0) {
+            label = prompt(
+                "Please enter either 0 or 1 characters.\nEnter label for the new node:"
+            );
+
+            if (label === null) {
+              // Handle Cancel button or closing the prompt
+              break;
             }
-          }else {
-            newCy.remove(`node#${nodeIdToDelete}`);
+
+            if (label.length !== 1 && label.length !== 0) {
+              alert("Please enter either 0 or 1 characters.");
+            }
           }
-        } else if (clickedElement.isEdge()) {
-          const edgeIdToDelete = clickedElement.id();
-          if (clickedElement.data().value!=="volume"&&clickedElement.data().value!=="transparency") {
-            newCy.remove(`edge#${edgeIdToDelete}`);
+          //console.log(label);
+
+          if (label !== null && label.trim() !== "") {
+            newCy.add([
+              {
+                group: "nodes",
+                data: {
+                  id: currentNodeId,
+                  value: label,
+                  flag: "terminal",
+                },
+                position,
+              },
+            ]);
           }
         }
-      } catch (error) {}
-    });
+      });
+
+      // Handle right click to remove a node
+      newCy.on("cxttap", (event) => {
+        try {
+          const clickedElement = event.target;
+
+          if (clickedElement.isNode() && clickedElement.data().id !== "start") {
+            const nodeIdToDelete = clickedElement.id();
+
+            // Check if the clicked element is an "alternative" node
+            if (nodeIdToDelete.startsWith("alternative") || nodeIdToDelete.startsWith("volume") || nodeIdToDelete.startsWith("transparency")) {
+              const correspondingNode = findCorrespondingNode(nodeIdToDelete);
+              if (correspondingNode) {
+                newCy.remove(`node#${nodeIdToDelete}`);
+                newCy.remove(`node#${correspondingNode}`);
+              }
+            } else {
+              newCy.remove(`node#${nodeIdToDelete}`);
+            }
+          } else if (clickedElement.isEdge()) {
+            const edgeIdToDelete = clickedElement.id();
+            if (clickedElement.data().value !== "volume" && clickedElement.data().value !== "transparency") {
+              newCy.remove(`edge#${edgeIdToDelete}`);
+            }
+          }
+        } catch (error) {
+        }
+      });
 
 
-    document.getElementById("draw-on").style.display = "inline";
-    document.getElementById("draw-off").style.display = "none";
+      document.getElementById("draw-on").style.display = "inline";
+      document.getElementById("draw-off").style.display = "none";
 
-    var eh = newCy.edgehandles();
+      var eh = newCy.edgehandles();
 
-    document
-        .querySelector("#draw-on")
-        .addEventListener("click", function () {
-          eh.enableDrawMode();
-          document.getElementById("draw-on").style.display = "none";
-          document.getElementById("draw-off").style.display = "inline";
-        });
-    document
-        .querySelector("#draw-off")
-        .addEventListener("click", function () {
-          eh.disableDrawMode();
-          document.getElementById("draw-on").style.display = "inline";
-          document.getElementById("draw-off").style.display = "none";
-        });
+      document
+          .querySelector("#draw-on")
+          .addEventListener("click", function () {
+            eh.enableDrawMode();
+            document.getElementById("draw-on").style.display = "none";
+            document.getElementById("draw-off").style.display = "inline";
+          });
+      document
+          .querySelector("#draw-off")
+          .addEventListener("click", function () {
+            eh.disableDrawMode();
+            document.getElementById("draw-on").style.display = "inline";
+            document.getElementById("draw-off").style.display = "none";
+          });
 
-    setCy(newCy)
-    return () => {
-      newCy.destroy();
-    };
-  }, [nodes, edges, nodeID]);
+      setCy(newCy)
+      return () => {
+        newCy.destroy();
+      }
+    }
+  }, [nodes, edges, nodeID, drawingInfoPage]);
 
   return (
       <div>
-        <div>
-          <button id="draw-on">Draw mode on</button>
-          <button id="draw-off">Draw mode off</button>
-          <button onClick={generateRegex}>Convert graph to regex</button>
-          <button onClick={createAlternative}>Crate alternative</button>
-          <button onClick={createVolume}>Crate volume</button>
-          <button onClick={createTransparency}>Crate transparency</button>
-        </div>
-        <div ref={cyRef} style={{height: "90vh", width: "90vw", backgroundColor: "#f0f0f0"}}></div>
+        {drawingInfoPage === true ? (
+            <div>
+              <button className="info-button" onClick={() => setDrawingInfoPage(false)}>Close info page</button>
+              <div className="info-field">
+                <h1 className="notations">Building instructions</h1>
+                <div className="info-table">
+                  <table className="info-build">
+                    <tr>
+                      <td className="number">1.</td>
+                      <td className="text">To create a node left mouse button tap the canvas</td>
+                    </tr>
+
+                    <tr>
+                      <td className="number">2.</td>
+                      <td className="text">To create edges first turn on draw mode</td>
+                    </tr>
+
+                    <tr>
+                      <td className="number">3.</td>
+                      <td className="text">To connect nodes drag from source state to target</td>
+                    </tr>
+
+                    <tr>
+                      <td className="number">4.</td>
+                      <td className="text">To create alternative, transition or volume click on their button</td>
+                    </tr>
+
+                    <tr>
+                      <td className="number">5.</td>
+                      <td className="text">To change diagram back to the regex click on Convert graph to regex button</td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+        ) : (
+            <div>
+              <div>
+                <button id="draw-on">Draw mode on</button>
+                <button id="draw-off">Draw mode off</button>
+                <button onClick={generateRegex}>Convert graph to regex</button>
+                <button onClick={createAlternative}>Crate alternative</button>
+                <button onClick={createVolume}>Crate volume</button>
+                <button onClick={createTransparency}>Crate transparency</button>
+                <button className="info-button" onClick={() => setDrawingInfoPage(true)}>Show info page</button>
+              </div>
+              {drawingInfoPage === false && (
+                  <div style={{height: "90vh", width: "90vw", backgroundColor: "#f0f0f0" }}>
+                    <div ref={cyRef} style={{ height: "100%", width: "100%" }}></div>
+                  </div>
+              )}
+            </div>
+        )}
       </div>
   );
 };

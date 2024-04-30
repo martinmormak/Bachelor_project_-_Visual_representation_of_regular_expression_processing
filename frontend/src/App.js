@@ -224,7 +224,7 @@ export default function App() {
 
     function openDrawingMode(){
         setDrawingMode(true);
-        setDrawingInfoPage(true);
+        setDrawingInfoPage(false);
     }
 
     return (
@@ -281,60 +281,19 @@ export default function App() {
                     )}
                 </div>
             ) : (
-                drawingInfoPage !== true ? (
-                    <div className="body">
-                        <Drawing URL={URL}
-                                 setDrawingMode={setDrawingMode}
-                                 setValidationResult={setValidationResult}
-                                 sendRegexToJavaBackend={sendRegexToJavaBackend}
-                                 getAlternativeForm={getAlternativeForm}
-                                 getMinimalForm={getMinimalForm}
-                                 getGraph={getGraph}
-                                 setGeneratedRegex={setGeneratedRegex}
-                                 drawingInfoPage={drawingInfoPage}
-                                 setDrawingInfoPage={setDrawingInfoPage}
-                        />
-                    </div>
-                ) : (
-                    <div className="body">
-                        <div>
-                            <button onClick={() => setDrawingInfoPage(false)}>Close info page</button>
-                        </div>
-                        <div className="info-field">
-                            <div className="notations">Building instructions</div>
-                            <div className="info-table">
-                                <table className="info-build">
-                                    <tr>
-                                        <td className="number">1.</td>
-                                        <td className="text">To create a node left mouse button tap the canvas</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td className="number">2.</td>
-                                        <td className="text">To create edges first turn on draw mode</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td className="number">3.</td>
-                                        <td className="text">To connect nodes drag from source state to target</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td className="number">4.</td>
-                                        <td className="text">To create alternative, transition or volume click on their button</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td className="number">5.</td>
-                                        <td className="text">To change diagram back to the regex click on Convert graph
-                                            to regex button
-                                        </td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                )
+                <div className="body">
+                    <Drawing URL={URL}
+                             setDrawingMode={setDrawingMode}
+                             setValidationResult={setValidationResult}
+                             sendRegexToJavaBackend={sendRegexToJavaBackend}
+                             getAlternativeForm={getAlternativeForm}
+                             getMinimalForm={getMinimalForm}
+                             getGraph={getGraph}
+                             setGeneratedRegex={setGeneratedRegex}
+                             drawingInfoPage={drawingInfoPage}
+                             setDrawingInfoPage={setDrawingInfoPage}
+                    />
+                </div>
             )}
         </div>
     );
