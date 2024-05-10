@@ -39,6 +39,10 @@ public class Node {
         return coordinateY;
     }
 
+    public int getCoordinateX() {
+        return coordinateX;
+    }
+
     public void setCoordinates(int coordinateX, int coordinateY) {
         this.coordinateX = coordinateX;
         this.coordinateY = coordinateY;

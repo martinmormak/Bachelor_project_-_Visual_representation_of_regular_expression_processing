@@ -51,16 +51,16 @@ public class RegexNodeGenerator {
         this.acceptRepeat=acceptRepeat;
         this.wasBeforeCharacter=true;
 
-        return generateRandomPartOfRegex();
+        return generateRandomPartOfRegex(0);
     }
 
-    public RegexNode generateRandomPartOfRegex(){
+    public RegexNode generateRandomPartOfRegex(int deep){
         LinkedList<RegexNode> nodeList = new LinkedList<>();
         if(lengthOfGeneratedRegex+1>=this.totalLength){
             return generateRandomCharacterNode(1);
         }
         for (int i = lengthOfGeneratedRegex; i < this.totalLength; i++) {
-            RegexNode regexNode = generateRandomNode();
+            RegexNode regexNode = generateRandomNode(deep);
             if(regexNode!=null){
                 nodeList.add(regexNode);
             }
@@ -81,13 +81,14 @@ public class RegexNodeGenerator {
         return new RegexNode(RegexNodeEnum.CHARACTER, stringBuilder.toString());
     }
 
-    private RegexNode generateRandomNode() {
+    private RegexNode generateRandomNode(int deep) {
         RegexNode regexNode=null;
         RegexNodeEnum[] enums = RegexNodeEnum.values();
         RegexNodeEnum randomEnum;
         do {
             randomEnum = enums[random.nextInt(enums.length)];
-        } while ((!wasBeforeCharacter && randomEnum !=RegexNodeEnum.CHARACTER) ||
+        } while ((deep>=2 && randomEnum !=RegexNodeEnum.CHARACTER) ||
+                (!wasBeforeCharacter && randomEnum !=RegexNodeEnum.CHARACTER) ||
                 (!acceptCluster && randomEnum == RegexNodeEnum.CLUSTER) ||
                 (!acceptAlternative && randomEnum == RegexNodeEnum.ALTERNATIVE) ||
                 (!acceptVolume && randomEnum == RegexNodeEnum.VOLUME) ||
@@ -102,7 +103,7 @@ public class RegexNodeGenerator {
                 return generateRandomCharacterNode(1);
             case CLUSTER:
                 this.wasBeforeCharacter=false;
-                regexNode=generateRandomPartOfRegex();
+                regexNode=generateRandomPartOfRegex(deep+1);
                 if(regexNode==null){
                     return null;
                 }
@@ -111,9 +112,9 @@ public class RegexNodeGenerator {
                 this.wasBeforeCharacter=false;
                 int average = (this.totalLength+this.lengthOfGeneratedRegex)/2;
                 this.lengthOfGeneratedRegex=this.lengthOfGeneratedRegex+average;
-                RegexNode part1 = generateRandomPartOfRegex();
+                RegexNode part1 = generateRandomPartOfRegex(deep+1);
                 this.lengthOfGeneratedRegex=this.lengthOfGeneratedRegex-average;
-                RegexNode part2 = generateRandomPartOfRegex();
+                RegexNode part2 = generateRandomPartOfRegex(deep+1);
                 if (part1 == null || part2 == null) {
                     return null;
                 }
@@ -123,21 +124,21 @@ public class RegexNodeGenerator {
                 return regexNode;
             case TRANSPARENCY:
                 this.wasBeforeCharacter=false;
-                regexNode=generateRandomPartOfRegex();
+                regexNode=generateRandomPartOfRegex(deep+1);
                 if(regexNode==null){
                     return null;
                 }
                 return new RegexNode(RegexNodeEnum.TRANSPARENCY,regexNode.getList());
             case REPEAT:
                 this.wasBeforeCharacter=false;
-                regexNode=generateRandomPartOfRegex();
+                regexNode=generateRandomPartOfRegex(deep+1);
                 if(regexNode==null){
                     return null;
                 }
                 return new RegexNode(RegexNodeEnum.REPEAT,regexNode.getList());
             case VOLUME:
                 this.wasBeforeCharacter=false;
-                regexNode=generateRandomPartOfRegex();
+                regexNode=generateRandomPartOfRegex(deep+1);
                 if(regexNode==null){
                     return null;
                 }

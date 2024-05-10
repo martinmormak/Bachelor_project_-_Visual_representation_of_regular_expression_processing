@@ -118,7 +118,7 @@ public class Graph {
             }
         }
         String flag = "normal";
-        if (sourceNode.getFlag() == "empty") {
+        /*if (sourceNode.getFlag() == "empty") {
             String sourceFlag = sourceNode.getId();
             String targetFlag = targetNode.getId();
             if (targetNode.getFlag() == "empty") {
@@ -151,7 +151,7 @@ public class Graph {
                     } else {
                         flag = "bothEmpty";
                     }
-                } else if (sourceNode.getId().indexOf("start") != -1) {
+                } else if (sourceNode.getId().indexOf("Start") != -1) {
                     flag = "bothEmptyWithoutArrow";
                 } else {
                     flag = "bothEmpty";
@@ -166,6 +166,9 @@ public class Graph {
             } else {
                 flag = "targetEmpty";
             }
+        }*/
+        if (targetNode.getFlag() == "empty") {
+            flag = "targetEmpty";
         }
         Edge edge = new Edge(sourceNode, targetNode, flag);
         this.edges.add(edge);

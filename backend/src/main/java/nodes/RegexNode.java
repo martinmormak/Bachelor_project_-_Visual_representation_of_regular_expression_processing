@@ -53,6 +53,10 @@ public class RegexNode implements Cloneable {
         return value;
     }
 
+    public boolean isEndState(){
+        return this.list.get(this.list.size() - 1).type == RegexNodeEnum.TOKEN && this.list.get(this.list.size() - 1).value.equals(".");
+    }
+
     public boolean isSame(RegexNode firstNode, RegexNode secondNode) {
         if (firstNode == null || secondNode == null) {
             return false;
@@ -1032,7 +1036,20 @@ public class RegexNode implements Cloneable {
             }
         } else if (this.getType() == RegexNodeEnum.ALTERNATIVE) {
             Node alternativeStartNode = graph.addNode("alternativeStart", coordinateX, coordinateY, "empty");
+            Node alternativeNewLineStartNode = graph.addNode("alternativeNewLineStart", coordinateX, coordinateY, "empty");
+
+
             Node alternativeEndNode = graph.addNode("alternativeEnd", coordinateX, coordinateY, "empty");
+            Node alternativeNewLineEndNode = graph.addNode("alternativeNewLineEnd", coordinateX, coordinateY, "empty");
+
+            if (!revert) {
+                graph.addEdge(alternativeStartNode, alternativeNewLineStartNode);
+                graph.addEdge(alternativeNewLineEndNode, alternativeEndNode);
+            } else {
+                graph.addEdge(alternativeNewLineStartNode, alternativeStartNode);
+                graph.addEdge(alternativeEndNode, alternativeNewLineEndNode);
+            }
+
             if (this.list.size() > 1) {
                 coordinateX = coordinateX + 50;
             }
@@ -1052,7 +1069,20 @@ public class RegexNode implements Cloneable {
             if (this.list.get(0).type != RegexNodeEnum.EMPTY) {
                 levels++;
             }
+
+            alternativeNewLineStartNode.setCoordinates(alternativeNewLineStartNode.getCoordinateX(),coordinateY + levels * 50);
+
+            previousNode = new NodeWithInt(alternativeNewLineStartNode, coordinateX);
+
+            /*if(this.list.get(1).getType()!=RegexNodeEnum.CHARACTER && this.list.get(1).getType()!=RegexNodeEnum.EMPTY){
+                previousNode.setCoordinateX(previousNode.getCoordinateX()-50);
+            }*/
+
             NodeWithInt alternativeNode2 = this.list.get(1).createGraph(graph, previousNode, coordinateY + levels * 50, revert);
+
+            /*if(this.list.get(1).getType()!=RegexNodeEnum.CHARACTER && this.list.get(1).getType()!=RegexNodeEnum.EMPTY){
+                previousNode.setCoordinateX(previousNode.getCoordinateX()+50);
+            }*/
 
             if (alternativeNode1.getCoordinateX() > alternativeNode2.getCoordinateX()) {
                 coordinateX = alternativeNode1.getCoordinateX();
@@ -1064,21 +1094,42 @@ public class RegexNode implements Cloneable {
                 coordinateX = coordinateX - 50;
             }
 
+
+            /*if(this.list.get(1).getType()!=RegexNodeEnum.CHARACTER && this.list.get(1).getType()!=RegexNodeEnum.EMPTY){
+                coordinateX = coordinateX - 50;
+            }*/
+
             alternativeEndNode.setCoordinates(coordinateX, coordinateY);
+            alternativeNewLineEndNode.setCoordinates(coordinateX, coordinateY + levels * 50);
             coordinateX = coordinateX + 50;
 
             previousNode = new NodeWithInt(alternativeEndNode, coordinateX);
 
             if (revert) {
                 graph.addEdge(previousNode.getNode(), alternativeNode1.getNode());
-                graph.addEdge(previousNode.getNode(), alternativeNode2.getNode());
+                graph.addEdge(alternativeNewLineEndNode, alternativeNode2.getNode());
             } else {
                 graph.addEdge(alternativeNode1.getNode(), previousNode.getNode());
-                graph.addEdge(alternativeNode2.getNode(), previousNode.getNode());
+                graph.addEdge(alternativeNode2.getNode(), alternativeNewLineEndNode);
             }
         } else if (this.getType() == RegexNodeEnum.TRANSPARENCY) {
+
+
             Node transparencyStartNode = graph.addNode("transparencyStart", coordinateX, coordinateY, "empty");
+            Node transparencyNewLineStartNode = graph.addNode("transparencyNewLineStart", coordinateX, coordinateY+50, "empty");
+
+
             Node transparencyEndNode = graph.addNode("transparencyEnd", coordinateX, coordinateY, "empty");
+            Node transparencyNewLineEndNode = graph.addNode("transparencyNewLineEnd", coordinateX, coordinateY+50, "empty");
+
+            if (revert) {
+                graph.addEdge(transparencyStartNode, transparencyNewLineStartNode);
+                graph.addEdge(transparencyNewLineEndNode, transparencyEndNode);
+            } else {
+                graph.addEdge(transparencyNewLineStartNode, transparencyStartNode);
+                graph.addEdge(transparencyEndNode, transparencyNewLineEndNode);
+            }
+
             coordinateX = coordinateX + 25;
             if (revert) {
                 graph.addEdge(transparencyStartNode, previousNode.getNode());
@@ -1086,7 +1137,7 @@ public class RegexNode implements Cloneable {
                 graph.addEdge(previousNode.getNode(), transparencyStartNode);
             }
 
-            previousNode = new NodeWithInt(transparencyStartNode, coordinateX);
+            previousNode = new NodeWithInt(transparencyNewLineStartNode, coordinateX);
             if (revert) {
                 for (RegexNode listNode : this.list) {
                     previousNode = listNode.createGraph(graph, previousNode, coordinateY + 50, !revert);
@@ -1102,11 +1153,12 @@ public class RegexNode implements Cloneable {
 
             coordinateX = coordinateX - 25;
             transparencyEndNode.setCoordinates(coordinateX, coordinateY);
+            transparencyNewLineEndNode.setCoordinates(coordinateX, coordinateY+50);
             coordinateX = coordinateX + 50;
             if (revert) {
-                graph.addEdge(previousNode.getNode(), transparencyEndNode);
+                graph.addEdge(previousNode.getNode(), transparencyNewLineEndNode);
             } else {
-                graph.addEdge(transparencyEndNode, previousNode.getNode());
+                graph.addEdge(transparencyNewLineEndNode, previousNode.getNode());
             }
             previousNode = new NodeWithInt(transparencyEndNode, coordinateX);
 
@@ -1124,7 +1176,20 @@ public class RegexNode implements Cloneable {
             }
 
             Node repeatStartNode = graph.addNode("repeatStart", coordinateX, coordinateY, "empty");
+            Node repeatNewLineStartNode = graph.addNode("repeatNewLineStart", coordinateX, coordinateY+50, "empty");
+
+
             Node repeatEndNode = graph.addNode("repeatEnd", coordinateX, coordinateY, "empty");
+            Node repeatNewLineEndNode = graph.addNode("repeatNewLineEnd", coordinateX, coordinateY+50, "empty");
+
+            if (revert) {
+                graph.addEdge(repeatStartNode, repeatNewLineStartNode);
+                graph.addEdge(repeatNewLineEndNode, repeatEndNode);
+            } else {
+                graph.addEdge(repeatNewLineStartNode, repeatStartNode);
+                graph.addEdge(repeatEndNode, repeatNewLineEndNode);
+            }
+
             coordinateX = coordinateX + 25;
             if (revert) {
                 graph.addEdge(repeatStartNode, previousNode.getNode());
@@ -1132,7 +1197,7 @@ public class RegexNode implements Cloneable {
                 graph.addEdge(previousNode.getNode(), repeatStartNode);
             }
 
-            previousNode = new NodeWithInt(repeatStartNode, coordinateX);
+            previousNode = new NodeWithInt(repeatNewLineStartNode, coordinateX);
             if (revert) {
                 for (RegexNode listNode : this.list) {
                     /*if (listNode.getType() == RegexNodeEnum.CHARACTER) {
@@ -1174,11 +1239,12 @@ public class RegexNode implements Cloneable {
 
             coordinateX = coordinateX - 25;
             repeatEndNode.setCoordinates(coordinateX, coordinateY);
+            repeatNewLineEndNode.setCoordinates(coordinateX, coordinateY+50);
             coordinateX = coordinateX + 50;
             if (revert) {
-                graph.addEdge(previousNode.getNode(), repeatEndNode);
+                graph.addEdge(previousNode.getNode(), repeatNewLineEndNode);
             } else {
-                graph.addEdge(repeatEndNode, previousNode.getNode());
+                graph.addEdge(repeatNewLineEndNode, previousNode.getNode());
             }
             previousNode = new NodeWithInt(repeatEndNode, coordinateX);
 
@@ -1195,8 +1261,22 @@ public class RegexNode implements Cloneable {
                 }
             }
         } else if (this.getType() == RegexNodeEnum.VOLUME) {
+
             Node volumeStartNode = graph.addNode("volumeStart", coordinateX, coordinateY, "empty");
+            Node volumeNewLineStartNode = graph.addNode("volumeNewLineStart", coordinateX, coordinateY+50, "empty");
+
+
             Node volumeEndNode = graph.addNode("volumeEnd", coordinateX, coordinateY, "empty");
+            Node volumeNewLineEndNode = graph.addNode("volumeNewLineEnd", coordinateX, coordinateY+50, "empty");
+
+            if (revert) {
+                graph.addEdge(volumeNewLineStartNode, volumeStartNode);
+                graph.addEdge(volumeEndNode, volumeNewLineEndNode);
+            } else {
+                graph.addEdge(volumeStartNode, volumeNewLineStartNode);
+                graph.addEdge(volumeNewLineEndNode, volumeEndNode);
+            }
+
             coordinateX = coordinateX + 25;
             if (revert) {
                 graph.addEdge(volumeStartNode, previousNode.getNode());
@@ -1204,7 +1284,7 @@ public class RegexNode implements Cloneable {
                 graph.addEdge(previousNode.getNode(), volumeStartNode);
             }
 
-            previousNode = new NodeWithInt(volumeStartNode, coordinateX);
+            previousNode = new NodeWithInt(volumeNewLineStartNode, coordinateX);
 
             if (revert) {
                 for (int i = this.list.size() - 1; i >= 0; i--) {
@@ -1220,14 +1300,15 @@ public class RegexNode implements Cloneable {
 
             coordinateX = coordinateX - 25;
             volumeEndNode.setCoordinates(coordinateX, coordinateY);
+            volumeNewLineEndNode.setCoordinates(coordinateX, coordinateY+50);
             coordinateX = coordinateX + 50;
 
             if (revert) {
                 graph.addEdge(volumeEndNode, volumeStartNode);
-                graph.addEdge(volumeEndNode, previousNode.getNode());
+                graph.addEdge(volumeNewLineEndNode, previousNode.getNode());
             } else {
                 graph.addEdge(volumeStartNode, volumeEndNode);
-                graph.addEdge(previousNode.getNode(), volumeEndNode);
+                graph.addEdge(previousNode.getNode(), volumeNewLineEndNode);
             }
 
             previousNode = new NodeWithInt(volumeEndNode, coordinateX);

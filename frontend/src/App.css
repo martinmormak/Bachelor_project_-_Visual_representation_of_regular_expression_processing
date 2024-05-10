@@ -51,6 +51,10 @@ li.active {
     background-color: #201E50;
 }
 
+table {
+    width: 100%;
+}
+
 /*ul {
     list-style-type: none;
     margin: 0;
@@ -150,8 +154,4 @@ table {
 
 .info-table tr{
     height: 80px;
-}
-
-.info-table td:nth-child(2) {
-    width: 80%;
 }

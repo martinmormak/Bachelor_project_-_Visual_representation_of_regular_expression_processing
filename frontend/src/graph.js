@@ -7,6 +7,10 @@ import Save from "./save";
 const GraphComponent = ({elements}) => {
     const cyRef = useRef(null);
 
+    const resetView = async () => {
+        cyRef.current.fit();
+    }
+
     return (
         <div className="transition-diagram">
             <CytoscapeComponent className="transition-diagram-field"
@@ -81,6 +85,7 @@ const GraphComponent = ({elements}) => {
                                     {
                                         selector: "edge[flag='bothEmptyWithoutArrow']",
                                         style: {
+                                            "target-arrow-shape": "none",
                                             "target-distance-from-node": 0,
                                             "source-distance-from-node": 0,
                                         },
@@ -98,7 +103,10 @@ const GraphComponent = ({elements}) => {
                                     cy.fit();
                                 }}
             />
-            <Save cyRef={cyRef}/>
+            <div className="side-button-page">
+                <button onClick={resetView}>Reset diagram view</button>
+                <Save cyRef={cyRef}/>
+            </div>
         </div>
     );
 };

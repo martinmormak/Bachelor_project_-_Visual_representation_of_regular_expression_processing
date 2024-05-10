@@ -98,8 +98,13 @@ public class TransitionTable {
                 string = string + "\n{\"id\": \"q" + index + listOfCharacters.get(idx) + "-cell\",\"value\": ";
                 if (stateIndex != -1) {
                     string = string + "\"q" + stateIndex + "\"";
+                    if(listOfStates.get(stateIndex).isEndState()){
+                        string = string + ",\"flag\": \"end\"";
+                    }else{
+                        string = string + ",\"flag\": \"normal\"";
+                    }
                 } else {
-                    string = string + "\"⊥\"";
+                    string = string + "\"⊥\",\"flag\": \"normal\"";
                 }
                 string = string + "},";
                 idx++;

@@ -77,28 +77,42 @@ const Input = ({
                 <button onClick={clearRegex}>Clear Input</button>
             </div>
             <div className="regex-informative-text">
-                {alternativeRegexForm !== null ? (
-                    alternativeRegexForm !== "" ? (
-                        <div className="alternative_regex_form">
-                            <p>Alternative form</p>
-                            <p>{alternativeRegexForm}</p>
+                {validationResult === true ? (
+                    alternativeRegexForm !== null ? (
+                        alternativeRegexForm !== "" ? (
+                            <div className="alternative_regex_form">
+                                <p>Alternative form</p>
+                                <p>{alternativeRegexForm}</p>
+                            </div>
+                        ) : (
+                            <div className="no-regex-entered">
+                                <p>No regex entered</p>
+                                <p>Please enter your regex</p>
+                            </div>
+                        )
+                    ) : (
+                        <div className="no-regex-entered">
+                            <p>No regex entered</p>
+                            <p>Please enter your regex</p>
+                        </div>
+                    )
+                ) : (
+                    generatedRegex !== "" ? (
+                        <div className="wrong-regex-entered">
+                            <p>Wrong regex entered</p>
+                            <p>Please correct your regex</p>
                         </div>
                     ) : (
                         <div className="no-regex-entered">
                             <p>No regex entered</p>
-                            <p>Pleas enter your regex</p>
+                            <p>Please enter your regex</p>
                         </div>
                     )
-                ) : (
-                    <div className="no-regex-entered">
-                        <p>No regex entered</p>
-                        <p>Pleas enter your regex</p>
-                    </div>
                 )}
-                {minimalRegexForm !== null &&
+                {minimalRegexForm !== null && validationResult === true &&
                     (minimalRegexForm !== "" ? (
                         <div className="minimal_regex_form">
-                            <p>Minimal form</p>
+                        <p>Minimal form</p>
                             <p>{minimalRegexForm}</p>
                         </div>
                     ) : (

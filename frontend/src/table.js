@@ -12,7 +12,6 @@ const TableComponent = ({transitionTable, functionsCount}) => {
             if (existingTable) {
                 tableContainer.removeChild(existingTable);
             }
-
             if (data) {
                 const table = document.createElement('table');
                 table.className = 'transition-table-table';
@@ -22,7 +21,7 @@ const TableComponent = ({transitionTable, functionsCount}) => {
                 // Create header row
                 const headerRow = document.createElement('tr');
                 headerRow.appendChild(document.createElement('td')); // Empty cell
-                console.log(data["q0"].map(item => item.id.slice(-6, -5)))
+                //console.log(data["q0"].map(item => item.id.slice(-6, -5)))
 
                 data["q0"].map(item => item.id.slice(-6, -5)).forEach(character => {
                     const cell = document.createElement('th');
@@ -57,6 +56,7 @@ const TableComponent = ({transitionTable, functionsCount}) => {
                             //const character = item.id.slice(2, -5); // Extract character from id
                             if (displayedFunctions < functionsCount) {
                                 cell.id = item.id;
+                                cell.className = item.flag;
                                 if (item.value !== "⊥") {
                                     cell.innerHTML = 'q<sub>' + item.value.slice(1) + '</sub>';
                                     if (unlockedFunctions < item.value.slice(1)) {
@@ -172,7 +172,12 @@ const TableComponent = ({transitionTable, functionsCount}) => {
                     // Add your action here, for example, changing the background color
                     if (resultCell) {
                         dynamicElement.style.backgroundColor = '';
-                        dynamicElement.style.color = 'black';
+                        if(dynamicElement.className==="end")
+                        {
+                            dynamicElement.style.color = 'red';
+                        }else {
+                            dynamicElement.style.color = 'black';
+                        }
                         resultCell.style.backgroundColor = '';
                         resultCell.style.color = 'black';
                     }

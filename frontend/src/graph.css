@@ -11,3 +11,12 @@
     border-radius: 1rem;
     background-color: #EDEDED;
 }
+
+.side-button-page {
+    position: relative;
+}
+
+.side-button-page button {
+    margin: 0.25rem;
+    width: 100%;
+}

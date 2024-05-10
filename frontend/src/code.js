@@ -91,9 +91,9 @@ const FileDownloadButton = ({
 
     return (
         <div>
-            <button onClick={downloadCFile}>Download .c File</button>
-            <button onClick={downloadPythonFile}>Download .py File</button>
-            <button onClick={downloadJavaPackage}>Download .java Files</button>
+            <button onClick={downloadCFile}>Download .c regex parser</button>
+            <button onClick={downloadPythonFile}>Download .py regex parser</button>
+            <button onClick={downloadJavaPackage}>Download .java regex parser</button>
         </div>
     );
 }

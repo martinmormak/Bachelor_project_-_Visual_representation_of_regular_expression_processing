@@ -1,8 +1,6 @@
 .transition-diagram-button {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-end;
-    margin-left: 0.25rem;
+    position: absolute;
+    bottom: 0;
 }
 
 .transition-diagram-button button {

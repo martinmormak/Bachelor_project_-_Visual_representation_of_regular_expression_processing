@@ -22,7 +22,6 @@ export default function App() {
     const [functionsCount, setFunctionsCount] = useState(0)
     const [transitionTable, setTransitionTable] = useState(null);
     const [validationResult, setValidationResult] = useState(null);
-    const [drawingInfoPage, setDrawingInfoPage] = useState(false);
 
     const sendRegexToJavaBackend = async (value) => {
         try {
@@ -167,8 +166,8 @@ export default function App() {
 
             if (response.ok) {
                 const transitionTable = await response.text();
-                console.log(transitionTable);
-                console.log(JSON.parse(transitionTable));
+                //console.log(transitionTable);
+                //console.log(JSON.parse(transitionTable));
                 //setTransitionTable(JSON.parse(transitionTable));
 
                 const parsedData = JSON.parse(transitionTable);
@@ -184,6 +183,7 @@ export default function App() {
                         acc[prefix].push({
                             id: item.id,
                             value: item.value,
+                            flag: item.flag,
                         });
                     }
 
@@ -192,7 +192,7 @@ export default function App() {
 
                 setTransitionTable(groupedData);
 
-                console.log(groupedData);
+                //console.log(groupedData);
             } else {
                 throw new Error("Network response was not ok.");
             }
@@ -224,7 +224,6 @@ export default function App() {
 
     function openDrawingMode(){
         setDrawingMode(true);
-        setDrawingInfoPage(false);
     }
 
     return (
@@ -237,7 +236,7 @@ export default function App() {
                     </ul>
                 ) : (
                     <ul className="taskbar">
-                    <li onClick={() => setDrawingMode(false)}>Start Page</li>
+                        <li onClick={() => setDrawingMode(false)}>Start Page</li>
                         <li onClick={() => setDrawingMode(true)} className="active">Drawing Page</li>
                     </ul>
                 )}
@@ -290,8 +289,6 @@ export default function App() {
                              getMinimalForm={getMinimalForm}
                              getGraph={getGraph}
                              setGeneratedRegex={setGeneratedRegex}
-                             drawingInfoPage={drawingInfoPage}
-                             setDrawingInfoPage={setDrawingInfoPage}
                     />
                 </div>
             )}
