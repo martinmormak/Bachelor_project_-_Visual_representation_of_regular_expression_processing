@@ -36,6 +36,11 @@
             <artifactId>spring-context</artifactId>
             <version>5.3.10</version> <!-- or any other version you prefer -->
         </dependency>
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>jakarta.mail</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>

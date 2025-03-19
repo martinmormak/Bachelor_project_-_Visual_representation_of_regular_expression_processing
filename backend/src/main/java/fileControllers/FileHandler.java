@@ -1,5 +1,7 @@
 package fileControllers;
 
+import notification.EmailSender;
+
 import java.io.*;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -27,7 +29,7 @@ public class FileHandler {
             }
 
         } catch (IOException e) {
-            e.printStackTrace();
+            EmailSender.sendEmail("writeToFile","FileHandler.java", e.getMessage());
         }
     }
 
@@ -40,7 +42,7 @@ public class FileHandler {
             zipOutputStream.close();
             fileOutputStream.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            EmailSender.sendEmail("zipDirectory","FileHandler.java", e.getMessage());
         }
     }
 

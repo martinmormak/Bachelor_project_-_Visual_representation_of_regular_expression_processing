@@ -6,6 +6,7 @@ import graph.Edge;
 import graph.Graph;
 import graph.Node;
 import nodes.RegexNode;
+import notification.EmailSender;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,10 +30,6 @@ public class GraphInput {
             processNodes(jsonNode, graph);
             processEdges(jsonNode, graph);
 
-            // Access nodes and edges from the graph
-            List<Node> nodes = graph.getNodes();
-            List<Edge> edges = graph.getEdges();
-
             regex = graph.reverseConverting();
 
             boolean wasChanged = true;
@@ -44,10 +41,11 @@ public class GraphInput {
                     wasChanged = regex.convert();
                 }
             }
+            return new ResponseEntity<>(regex.normalToString(), HttpStatus.OK);
         } catch (Exception e) {
-            e.printStackTrace();
+            EmailSender.sendEmail(jsonString, "validateInput", "Graph.Input.java" ,e.getMessage());
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
-        return new ResponseEntity<>(regex.normalToString(), HttpStatus.OK);
     }
 
     private static void processNodes(JsonNode jsonNode, Graph graph) {
