@@ -79,20 +79,6 @@ This project was originally developed as a bachelor’s thesis and later extende
 
 ---
 
-## 👨‍💻 Author
-
-**Martin Mormák**  
-GitHub: [github.com/martinmormak](https://github.com/martinmormak)  
-LinkedIn: [linkedin.com/in/martin-mormák-302255230](https://linkedin.com/in/martin-mormák-302255230)
-
----
-
 ## 📚 Academic Context
 
 Originally developed as part of a Bachelor’s thesis in Informatics at the Technical University of Košice.
-
----
-
-## 📌 License
-
-This project is for educational purposes.
